@@ -1,0 +1,27 @@
+---
+/**
+ * Prints a sentence in which `backticks` mark code, the way the project
+ * summaries in src/data are written:
+ *
+ *   <TextWithCode text="Put `@RateLimit` on a method" />
+ *
+ * The marked parts become <code>. Nothing is ever inserted as raw HTML.
+ */
+interface Props {
+  text: string;
+}
+
+// Splitting on the backtick leaves the marked parts at the odd positions.
+const parts = Astro.props.text.split('`').map((text, index) => ({ text, isCode: index % 2 === 1 }));
+---
+
+{/* Kept on one line on purpose: a line break inside <code> would print as a space. */}
+{parts.map((part) => (part.isCode ? <code class="code" lang="en" dir="ltr">{part.text}</code> : part.text))}
+
+<style>
+  .code {
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+  }
+</style>

@@ -1,0 +1,58 @@
+---
+/**
+ * A small inline icon. It takes the colour of the text around it and is
+ * hidden from screen readers: the button or link it sits in carries the label.
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+import { icons, type IconName } from './icons';
+
+interface Props extends Omit<HTMLAttributes<'svg'>, 'class' | 'name'> {
+  name: IconName;
+  /** Width and height in pixels. */
+  size?: number;
+  class?: string;
+  /** Arrows that point "forward" should mirror on right-to-left pages. */
+  mirrorInRtl?: boolean;
+}
+
+const { name, size = 16, class: className, mirrorInRtl = false, ...rest } = Astro.props;
+const line = name === 'theme' ? null : icons[name];
+---
+
+{
+  line ? (
+    <svg
+      class:list={['icon', 'icon--line', { 'icon--mirror': mirrorInRtl }, className]}
+      width={size}
+      height={size}
+      viewBox={`0 0 ${line.box} ${line.box}`}
+      aria-hidden="true"
+      {...rest}
+    >
+      <path d={line.path} stroke-width={line.stroke} />
+    </svg>
+  ) : (
+    <svg class:list={['icon', className]} width={size} height={size} viewBox="0 0 20 20" aria-hidden="true" {...rest}>
+      <circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6" />
+      <path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor" />
+    </svg>
+  )
+}
+
+<style>
+  .icon {
+    flex: none;
+  }
+
+  .icon--line {
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  :global([dir='rtl']) .icon--mirror {
+    transform: scaleX(-1);
+  }
+</style>

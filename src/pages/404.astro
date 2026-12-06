@@ -1,0 +1,51 @@
+---
+/**
+ * Shown for any address that does not exist. There is one of these for the
+ * whole site, so it speaks both languages at once and its few words are
+ * written here instead of in the per-language string files.
+ */
+import Button from '@/components/ui/Button.astro';
+import { localeInfo } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout locale="en" title="Page not found · Omar AlMayouf" noindex>
+  <main id="main" class="page-column lost">
+    <p class="label lost__code">404</p>
+    <h1 class="lost__title">This page does not exist.</h1>
+    <p class="lost__title" lang="ar" dir="rtl">هذه الصفحة غير موجودة.</p>
+    <div class="lost__actions">
+      <Button href={localeInfo.en.path} variant="accent">Back to the home page</Button>
+      <Button href={localeInfo.ar.path} lang="ar" dir="rtl">العودة إلى الصفحة الرئيسية</Button>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .lost {
+    flex: 1 0 auto;
+    padding-block: var(--space-section);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: var(--space-md);
+  }
+
+  .lost__code {
+    color: var(--color-link);
+  }
+
+  .lost__title {
+    font-size: var(--text-title);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-snug);
+  }
+
+  .lost__actions {
+    margin-block-start: var(--space-lg);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+</style>

@@ -1,0 +1,86 @@
+---
+/**
+ * The first and largest project tile: the open-source rate limiter, with its
+ * clip and description on one side and the live demo on the other.
+ */
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import LoopVideo from '@/components/ui/LoopVideo.astro';
+import TextWithCode from '@/components/ui/TextWithCode.astro';
+import { featured } from '@/data/projects';
+import { pick, ui, type Locale } from '@/i18n';
+
+import RateLimiterDemo from './RateLimiterDemo.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui(locale);
+---
+
+<article class="tile featured">
+  <div class="featured__about">
+    <LoopVideo loop={featured.loop} locale={locale} tile="lime" shape="wide" sizes="(max-width: 1100px) 90vw, 640px" />
+
+    <p class="label label--sm featured__kind">{pick(featured.kind, locale)}</p>
+    <h3 class="featured__title latin-line" lang="en" dir="ltr">{featured.title}</h3>
+    <p class="featured__summary"><TextWithCode text={pick(featured.summary, locale)} /></p>
+
+    <div class="featured__links">
+      <Button href={featured.repo} size="xs" external locale={locale}>
+        {t.actions.codeOnGithub}
+        <Icon name="arrow-up-right" size={14} />
+      </Button>
+    </div>
+  </div>
+
+  <RateLimiterDemo locale={locale} />
+</article>
+
+<style>
+  .featured {
+    padding: var(--space-xl);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-lg);
+  }
+
+  .featured__about {
+    flex: 1.1 1 30rem;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .featured__kind {
+    margin-block-start: var(--space-lg);
+    color: var(--color-link);
+  }
+
+  .featured__title {
+    margin-block-start: 0.625rem;
+    font-size: var(--text-title-2xl);
+    font-weight: var(--weight-heavy);
+    line-height: var(--leading-title);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .featured__summary {
+    max-width: 37.5rem;
+    margin-block-start: var(--space-sm);
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+    line-height: var(--leading-relaxed);
+    text-wrap: pretty;
+  }
+
+  .featured__links {
+    margin-block-start: auto;
+    padding-block-start: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-sm);
+  }
+</style>

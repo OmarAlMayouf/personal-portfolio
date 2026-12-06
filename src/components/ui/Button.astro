@@ -1,0 +1,102 @@
+---
+/**
+ * The pill-shaped button. With an `href` it renders a link, without one a
+ * real <button>, so the right HTML element is used for the right job.
+ *
+ *   <Button href="#contact" variant="accent">Let's talk</Button>
+ *   <Button variant="outline" data-something>...</Button>
+ *   <Button href={repo} size="xs" external locale={locale}>Code on GitHub</Button>
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+import { localeInfo, ui, type Locale } from '@/i18n';
+
+import { newTabAttributes } from './links';
+
+type Props = {
+  /** `accent` is the lime call to action, `outline` the quiet secondary one. */
+  variant?: 'accent' | 'outline';
+  /** `md` is the standard 52px, `sm` the 50px used in the header, `lg` the 56px in the menu, `xs` the small 44px pill. */
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+  href?: string;
+  /** The link leaves this site: it opens in a new tab, safely. Needs `locale` for the screen-reader note. */
+  external?: boolean;
+  locale?: Locale;
+  class?: string;
+} & Omit<HTMLAttributes<'a'> & HTMLAttributes<'button'>, 'class' | 'href' | 'type'>;
+
+const { variant = 'outline', size = 'md', href, external = false, locale, class: className, ...rest } = Astro.props;
+const classes = ['button', `button--${variant}`, `button--${size}`, { 'on-accent': variant === 'accent' }, className];
+---
+
+{
+  href ? (
+    <a class:list={classes} href={href} {...(external ? newTabAttributes : {})} {...rest}>
+      <slot />
+      {external && locale && <span class="visually-hidden" lang={localeInfo[locale].lang}>({ui(locale).a11y.newTab})</span>}
+    </a>
+  ) : (
+    <button class:list={classes} type="button" {...rest}>
+      <slot />
+    </button>
+  )
+}
+
+<style>
+  .button {
+    min-height: 3.25rem;
+    padding-inline: var(--space-lg);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    background: none;
+    border: var(--border-hairline);
+    border-radius: var(--radius-pill);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-snug);
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .button--accent {
+    padding-inline: 1.75rem;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    border: var(--border-strong);
+    font-weight: var(--weight-bold);
+  }
+
+  .button--accent:hover {
+    color: var(--color-on-accent);
+    filter: brightness(0.94);
+  }
+
+  .button--xs {
+    min-height: var(--tap-target);
+    padding-inline: 1.125rem;
+    gap: var(--space-xs);
+    font-size: var(--text-sm);
+  }
+
+  .button--sm {
+    min-height: var(--control-size);
+    padding-inline: 1.375rem;
+    font-size: var(--text-md);
+  }
+
+  .button--lg {
+    min-height: 3.5rem;
+    padding-inline: 1.375rem;
+  }
+
+  /* Arabic reads a little small at this size, so it gets one step up. */
+  :global(:lang(ar)) .button--lg {
+    font-size: var(--text-lg);
+  }
+
+  .button:disabled {
+    cursor: default;
+    opacity: 0.6;
+  }
+</style>

@@ -1,0 +1,348 @@
+---
+/**
+ * The top bar: logo, section links, language switch, theme toggle, the
+ * "Let's talk" button and, on tablets and phones, the menu.
+ *
+ * Coming from React: there is no state here. The menu and theme buttons are
+ * plain HTML, and the <script> at the bottom attaches their behaviour once
+ * the page is in the browser.
+ */
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { sectionIds, sectionNumber } from '@/config/sections';
+import { profile } from '@/data/profile';
+import { localeInfo, otherLocale, pick, ui, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui(locale);
+const other = otherLocale(locale);
+
+// The current language comes first in the switch, the other one second.
+const languages = [locale, other];
+---
+
+<header class="page-column header">
+  <a class="logo" href="#top" aria-label={t.a11y.home}>
+    <span class:list={{ logo__latin: locale === 'en' }}>{pick(profile.name.first, locale)}</span>
+    <span class="logo__dot" aria-hidden="true"></span>
+    <span
+      class:list={{ logo__latin: other === 'en' }}
+      lang={localeInfo[other].lang}
+      dir={localeInfo[other].dir}
+      aria-hidden="true">{pick(profile.name.first, other)}</span
+    >
+  </a>
+
+  <nav class="links" aria-label={t.a11y.primaryNav}>
+    {sectionIds.map((id) => <a href={`#${id}`}>{t.nav[id]}</a>)}
+  </nav>
+
+  <div class="controls">
+    <div class="language" role="group" aria-label={t.a11y.language}>
+      {
+        languages.map((code) => (
+          <a
+            class="language__option"
+            href={localeInfo[code].path}
+            hreflang={localeInfo[code].lang}
+            lang={localeInfo[code].lang}
+            aria-label={localeInfo[code].nativeName}
+            aria-current={code === locale ? 'true' : undefined}
+          >
+            {localeInfo[code].shortLabel}
+          </a>
+        ))
+      }
+    </div>
+
+    <button class="round theme" type="button" data-theme-toggle aria-label={t.a11y.switchTheme}>
+      <Icon name="theme" size={20} />
+    </button>
+
+    <Button class="talk" href="#contact" variant="accent" size="sm">{t.actions.talk}</Button>
+
+    <button
+      class="round menu-button"
+      type="button"
+      data-menu-button
+      aria-expanded="false"
+      aria-controls="site-menu"
+      aria-label={t.a11y.menu}
+    >
+      <Icon class="menu-button__open" name="menu" size={20} />
+      <Icon class="menu-button__close" name="close" size={20} />
+    </button>
+  </div>
+
+  {/* Tablets and phones: the section links, unfolded under the bar by the menu button. */}
+  <nav id="site-menu" class="menu" data-menu hidden aria-label={t.a11y.sectionsNav}>
+    {
+      sectionIds.map((id) => (
+        <a class="menu__row" href={`#${id}`}>
+          <span class="menu__number" aria-hidden="true">
+            {sectionNumber(id)}
+          </span>
+          <span>{t.nav[id]}</span>
+          <Icon class="menu__arrow" name="arrow-right" size={20} mirrorInRtl />
+        </a>
+      ))
+    }
+
+    {/* Phones only: the two controls that no longer fit in the bar. */}
+    <div class="menu__controls">
+      <Button class="menu__talk" href="#contact" variant="accent" size="lg">{t.actions.talk}</Button>
+      <button class="round round--lg" type="button" data-theme-toggle aria-label={t.a11y.switchTheme}>
+        <Icon name="theme" size={20} />
+      </button>
+    </div>
+  </nav>
+</header>
+
+<script>
+  import { initMenu } from '@/scripts/menu';
+  import { initThemeToggle } from '@/scripts/theme';
+
+  initThemeToggle();
+  initMenu();
+</script>
+
+<style>
+  .header {
+    min-height: var(--header-height);
+    padding-block: 1.125rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.625rem var(--space-lg);
+  }
+
+  /* ----- Logo ----- */
+
+  .logo {
+    min-height: var(--tap-target);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-family: var(--font-display);
+    font-size: var(--text-logo);
+    font-weight: var(--weight-semibold);
+    line-height: 1;
+  }
+
+  .logo__latin {
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .logo__dot {
+    width: 9px;
+    height: 9px;
+    background: var(--color-link);
+  }
+
+  /* ----- Section links (desktop) ----- */
+
+  .links {
+    display: flex;
+    align-items: center;
+    gap: 0 var(--space-xl);
+    color: var(--color-text-muted);
+    font-size: var(--text-md);
+    font-weight: var(--weight-medium);
+  }
+
+  .links a {
+    min-height: var(--tap-target);
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* ----- Controls ----- */
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+
+  .language {
+    display: inline-flex;
+    padding: 3px;
+    background: var(--color-surface);
+    border: var(--border-hairline);
+    border-radius: var(--radius-pill);
+  }
+
+  .language__option {
+    min-width: 3rem;
+    min-height: var(--tap-target);
+    padding-inline: 0.875rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-pill);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-bold);
+  }
+
+  .language__option[lang='ar'] {
+    font-size: var(--text-lg);
+  }
+
+  .language__option[aria-current='true'],
+  .language__option[aria-current='true']:hover {
+    background: var(--color-text);
+    color: var(--color-page);
+  }
+
+  .round {
+    width: var(--control-size);
+    height: var(--control-size);
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-surface);
+    border: var(--border-hairline);
+    border-radius: var(--radius-pill);
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  .round--lg {
+    flex: none;
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+
+  /* ----- Menu button: hidden on desktop, shows a cross while open ----- */
+
+  .menu-button {
+    display: none;
+  }
+
+  .menu-button[aria-expanded='true'] {
+    background: var(--color-text);
+    color: var(--color-page);
+  }
+
+  .menu-button__close,
+  .menu-button[aria-expanded='true'] .menu-button__open {
+    display: none;
+  }
+
+  .menu-button[aria-expanded='true'] .menu-button__close {
+    display: block;
+  }
+
+  /* ----- Menu sheet ----- */
+
+  .menu {
+    flex: 1 1 100%;
+    display: none;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding-block: 0.375rem 0.25rem;
+  }
+
+  .menu__row {
+    min-height: 4rem;
+    padding-inline: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
+    font-size: var(--text-xl);
+    font-weight: var(--weight-heavy);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-tight);
+    animation: menu-row 340ms var(--ease-out) both;
+  }
+
+  .menu__row:nth-child(2) {
+    animation-delay: 45ms;
+  }
+
+  .menu__row:nth-child(3) {
+    animation-delay: 90ms;
+  }
+
+  .menu__row:nth-child(4) {
+    animation-delay: 135ms;
+  }
+
+  .menu__number {
+    color: var(--color-link);
+    font-family: var(--font-display);
+    font-size: var(--text-label);
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0;
+  }
+
+  .menu__arrow {
+    margin-inline-start: auto;
+    color: var(--color-text-muted);
+  }
+
+  .menu__controls {
+    display: none;
+    align-items: center;
+    gap: var(--space-xs);
+    animation: menu-row 340ms var(--ease-out) 180ms both;
+  }
+
+  .menu__talk {
+    flex: 1 1 auto;
+  }
+
+  @keyframes menu-row {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+  }
+
+  /* ----- Breakpoints (see src/theme/breakpoints.ts) ----- */
+
+  @media (max-width: 900px) {
+    .links {
+      display: none;
+    }
+
+    .menu-button {
+      display: inline-flex;
+    }
+
+    .menu:not([hidden]) {
+      display: flex;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .theme,
+    .talk {
+      display: none;
+    }
+
+    .menu__controls {
+      display: flex;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .header {
+      column-gap: var(--space-sm);
+    }
+
+    .logo {
+      font-size: 1.6875rem;
+    }
+  }
+</style>

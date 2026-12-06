@@ -1,0 +1,289 @@
+---
+/**
+ * The rope monkey: it hangs at the edge of the screen on every page size and
+ * slides down its rope as the page scrolls. Pressing it goes back to the top.
+ *
+ * It is decoration, so the whole thing is hidden from screen readers and
+ * skipped by the Tab key; the footer has a proper "Back to top" link.
+ *
+ * Why so many nested boxes? Each one owns exactly one kind of movement
+ * (swaying, the sideways tug, the drop, climbing away, the entrance, the
+ * bounce, the body's squash and its breathing). Stacked like this, several
+ * movements can run at once without overwriting each other. The script that
+ * drives them is src/scripts/mascot/rope.ts.
+ */
+import { Image } from 'astro:assets';
+
+import banana from '@/assets/mascot/rope/banana.png';
+import hangBlink from '@/assets/mascot/rope/hang-blink.png';
+import hang from '@/assets/mascot/rope/hang.png';
+import slide from '@/assets/mascot/rope/slide.png';
+import wave from '@/assets/mascot/rope/wave.png';
+import { ui, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui(locale);
+
+// One picture per pose. The script shows one at a time through `data-pose`.
+const poses = [
+  { name: 'hang', image: hang },
+  { name: 'blink', image: hangBlink },
+  { name: 'slide', image: slide },
+  { name: 'wave', image: wave },
+  { name: 'banana', image: banana },
+];
+---
+
+<div class="rope" data-rope-mascot aria-hidden="true">
+  <div class="rope__sway">
+    <div class="rope__kick">
+      <div class="rope__drop">
+        <div class="rope__away">
+          <div class="rope__enter">
+            <div class="rope__bounce" data-rope-bounce>
+              <span class="rope__line"></span>
+
+              <div class="rope__figure" data-rope-figure data-pose="wave">
+                <div class="rope__body" data-rope-body>
+                  <div class="rope__breath">
+                    {
+                      poses.map((pose) => (
+                        <Image
+                          class:list={['rope__pose', `rope__pose--${pose.name}`]}
+                          src={pose.image}
+                          alt=""
+                          width={236}
+                          loading="eager"
+                          decoding="async"
+                          draggable="false"
+                        />
+                      ))
+                    }
+                  </div>
+                </div>
+
+                <button class="rope__hit" type="button" tabindex="-1" title={t.actions.backToTop} data-rope-hit></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { initRopeMascot } from '@/scripts/mascot';
+
+  initRopeMascot();
+</script>
+
+<style>
+  .rope {
+    /* How big the monkey is, and how far its rope hangs from the edge. */
+    --size: clamp(84px, 8vw, 118px);
+    --edge: clamp(15px, 3.4vw, 46px);
+
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: var(--layer-mascot);
+    height: 0;
+    overflow-x: clip;
+    /* Clicks pass through to the page; only the monkey itself can be pressed. */
+    pointer-events: none;
+  }
+
+  /* Every wrapper is an empty point at the top of the rope: it only carries a movement. */
+  .rope__sway,
+  .rope__kick,
+  .rope__drop,
+  .rope__away,
+  .rope__enter,
+  .rope__bounce {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+  }
+
+  /* The rope hangs near the edge of the page, or at the edge of the 1440px
+     column on screens wider than that. */
+  .rope__sway {
+    left: auto;
+    inset-inline-end: max(var(--edge), calc((100% - var(--page-max)) / 2 + 46px));
+    transform-origin: 0 0;
+    animation: sway 3.8s ease-in-out infinite;
+  }
+
+  @keyframes sway {
+    0%,
+    100% {
+      transform: rotate(calc(var(--sway, 1.5) * -1deg));
+    }
+
+    50% {
+      transform: rotate(calc(var(--sway, 1.5) * 1deg));
+    }
+  }
+
+  .rope__kick {
+    transform: rotate(calc(var(--kick, 0) * 1deg));
+    transform-origin: 0 0;
+    transition: transform 700ms var(--ease-spring);
+  }
+
+  .rope__drop {
+    transform: translateY(var(--length, 100px));
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  .rope__away {
+    transition: transform var(--duration-slow) var(--ease-in-out);
+  }
+
+  /* Climbing away: up by the length of the rope plus its own height. */
+  .rope[data-away] .rope__away {
+    transform: translateY(calc(-1 * (var(--length, 100px) + var(--size) * 1.7)));
+  }
+
+  /* It drops in from above when the page opens. */
+  .rope__enter {
+    animation: enter 1100ms cubic-bezier(0.25, 1.25, 0.4, 1) 300ms both;
+  }
+
+  @keyframes enter {
+    from {
+      transform: translateY(calc(-1 * (var(--length, 100px) + var(--size) * 1.7)));
+    }
+  }
+
+  .rope__line {
+    position: absolute;
+    left: -2px;
+    bottom: calc(var(--size) * -0.09);
+    width: 4px;
+    height: 2600px;
+    background: repeating-linear-gradient(-38deg, var(--color-rope-light) 0 3px, var(--color-rope-dark) 3px 6px);
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px var(--color-rope-outline);
+  }
+
+  /* The pictures are drawn with the fist 36.5% in from one side; this lines the fist up with the rope. */
+  .rope__figure {
+    position: absolute;
+    top: 0;
+    inset-inline-end: calc(var(--size) * -0.365);
+    width: var(--size);
+    aspect-ratio: 359 / 542;
+    filter: var(--shadow-mascot);
+  }
+
+  /* Squash, stretch and the wave all pivot on the fist holding the rope. */
+  .rope__body,
+  .rope__breath {
+    position: absolute;
+    inset: 0;
+    transform-origin: 63.5% 2%;
+  }
+
+  :global([dir='rtl']) .rope__body,
+  :global([dir='rtl']) .rope__breath {
+    transform-origin: 36.5% 2%;
+  }
+
+  .rope__breath {
+    animation: breathe 3.6s ease-in-out infinite;
+  }
+
+  .rope__figure[data-pose='banana'] .rope__breath {
+    animation: chew 0.52s ease-in-out infinite;
+  }
+
+  @keyframes breathe {
+    50% {
+      transform: scale(0.99, 1.016);
+    }
+  }
+
+  @keyframes chew {
+    50% {
+      transform: scale(1.014, 0.984);
+    }
+  }
+
+  /* All five pictures sit on top of each other; only the current pose shows.
+     They are drawn for the right-to-left page (rope on the left), so on a
+     left-to-right page they are mirrored. */
+  .rope__pose {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transform: scaleX(-1);
+    transition: opacity 70ms linear;
+    -webkit-user-drag: none;
+  }
+
+  :global([dir='rtl']) .rope__pose {
+    transform: none;
+  }
+
+  .rope__figure[data-pose='hang'] .rope__pose--hang,
+  .rope__figure[data-pose='slide'] .rope__pose--slide,
+  .rope__figure[data-pose='wave'] .rope__pose--wave,
+  .rope__figure[data-pose='banana'] .rope__pose--banana {
+    opacity: 1;
+    transition-duration: 0s;
+  }
+
+  .rope__figure[data-pose='hang'][data-blink] .rope__pose--hang {
+    opacity: 0;
+  }
+
+  .rope__figure[data-pose='hang'][data-blink] .rope__pose--blink {
+    opacity: 1;
+    transition-duration: 0s;
+  }
+
+  /* The part that can be pressed: the body, not the empty corners of the picture. */
+  .rope__hit {
+    position: absolute;
+    inset-block: 22% 0;
+    inset-inline-end: 34%;
+    width: 50%;
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    pointer-events: auto;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Phones: a smaller monkey, closer to the edge, with a more forgiving press area. */
+  @media (max-width: 520px) {
+    .rope {
+      --size: 56px;
+      --edge: 14px;
+    }
+
+    .rope__hit {
+      inset-block-start: 10%;
+      inset-inline-end: 12%;
+      width: 76%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rope__sway,
+    .rope__breath {
+      animation: none;
+    }
+  }
+</style>

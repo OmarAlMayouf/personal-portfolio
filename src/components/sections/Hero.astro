@@ -1,0 +1,316 @@
+---
+/**
+ * The first screen: the name tile, the "Now" tile, the Riyadh clock and the
+ * résumé download.
+ */
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { site } from '@/config/site';
+import { profile } from '@/data/profile';
+import { localeInfo, otherLocale, pick, ui, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui(locale);
+const other = otherLocale(locale);
+---
+
+<section class="hero" data-locale={locale} aria-label={t.a11y.introduction}>
+  <div class="intro">
+    <p class="label intro__kicker">{pick(profile.kicker, locale)}</p>
+
+    <h1 class="name">
+      <span class="name__first">
+        {pick(profile.name.first, locale)}
+        {/* The name in the other language, as a decorative chip. */}
+        <span class="name__chip on-accent" lang={localeInfo[other].lang} dir={localeInfo[other].dir} aria-hidden="true">
+          {pick(profile.name.full, other)}
+        </span>
+      </span>
+      <span class="name__last">{pick(profile.name.last, locale)}</span>
+    </h1>
+
+    <p class="intro__lead">{pick(profile.lead, locale)}</p>
+
+    <div class="intro__actions">
+      <Button href="#contact" variant="accent">{t.actions.talk}</Button>
+      <Button href="#work">
+        {t.actions.seeWork}
+        <Icon name="arrow-down" size={14} />
+      </Button>
+    </div>
+  </div>
+
+  <div class="side">
+    <div class="now">
+      <p class="label now__label">
+        <span class="now__dot" aria-hidden="true"></span>
+        {t.hero.now}
+      </p>
+      <div>
+        <p class="now__role">{pick(profile.now.role, locale)}</p>
+        <p class="now__company">{pick(profile.now.company, locale)}</p>
+        <p class="now__note">{pick(profile.now.note, locale)}</p>
+      </div>
+    </div>
+
+    <div class="side__row">
+      <div class="clock">
+        <p class="label label--sm clock__city">{pick(profile.clock.city, locale)}</p>
+        {/* Filled in by src/scripts/clock.ts; the dashes show until then. */}
+        <time class="clock__time" dir="ltr" data-clock>--:--</time>
+        <p class="clock__zone">
+          <span dir="ltr">{profile.clock.offset}</span> · {pick(profile.clock.country, locale)}
+        </p>
+      </div>
+
+      <a class="resume on-accent" href={site.resumePath} download>
+        <span class="label label--sm">{t.actions.resume}</span>
+        <span class="resume__action">
+          {t.actions.downloadPdf}
+          <Icon name="download" size={26} />
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initClock } from '@/scripts/clock';
+
+  initClock();
+</script>
+
+<style>
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+  }
+
+  /* ----- The name tile ----- */
+
+  .intro {
+    flex: 2 1 35rem;
+    min-width: 0;
+    padding: var(--space-2xl);
+    display: flex;
+    flex-direction: column;
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+  }
+
+  .intro__kicker {
+    color: var(--color-text-muted);
+  }
+
+  .name {
+    margin-block-start: var(--space-lg);
+    font-family: var(--font-display);
+    font-size: var(--text-display);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-display);
+    letter-spacing: var(--tracking-display);
+    text-transform: var(--case-display);
+  }
+
+  .name__first {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs) var(--space-lg);
+  }
+
+  .name__last {
+    display: block;
+  }
+
+  /* On the English page the chip holds the Arabic name... */
+  .name__chip {
+    padding: 0.1em 0.42em 0.22em;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    border-radius: 0.3em;
+    font-size: 0.42em;
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-tight);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  /* ...and on the Arabic page it holds the Latin one, in capitals. */
+  .hero[data-locale='ar'] .name__chip {
+    padding: 0.16em 0.5em 0.2em;
+    border-radius: 0.36em;
+    font-size: 0.34em;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .hero[data-locale='ar'] .name {
+    margin-block-start: 1.25rem;
+  }
+
+  .intro__lead {
+    max-width: 38.75rem;
+    margin-block-start: 1.75rem;
+    color: var(--color-text-muted);
+    font-size: var(--text-lead);
+    text-wrap: pretty;
+  }
+
+  .hero[data-locale='ar'] .intro__lead {
+    margin-block-start: var(--space-lg);
+    line-height: 1.75;
+  }
+
+  .intro__actions {
+    margin-block-start: auto;
+    padding-block-start: var(--space-xl);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  /* ----- The right-hand column ----- */
+
+  .side {
+    flex: 1 1 21.25rem;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .side__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+  }
+
+  /* The "Now" tile uses the inverse colours: dark in light mode, light in dark mode. */
+  .now {
+    flex: 1 1 auto;
+    min-height: 13.75rem;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-lg);
+    background: var(--color-inverse-surface);
+    color: var(--color-inverse-text);
+    border-radius: var(--radius-lg);
+  }
+
+  .now__label {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+
+  .now__dot {
+    width: 12px;
+    height: 12px;
+    background: var(--color-accent);
+    border: 2px solid var(--color-inverse-text);
+    border-radius: 50%;
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    50% {
+      opacity: 0.3;
+    }
+  }
+
+  .now__role {
+    font-size: var(--text-title);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-snug);
+    letter-spacing: calc(var(--tracking-tight) / 2);
+  }
+
+  .hero[data-locale='ar'] .now__role {
+    line-height: 1.35;
+  }
+
+  .now__company {
+    margin-block-start: var(--space-xs);
+    color: var(--color-inverse-text-muted);
+  }
+
+  .now__note {
+    margin-block-start: var(--space-3xs);
+    color: var(--color-inverse-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  /* ----- Clock ----- */
+
+  .clock {
+    flex: 1 1 9.375rem;
+    min-width: 0;
+    padding: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    background-color: var(--color-surface);
+    background-image: radial-gradient(circle, var(--color-border) 1.2px, transparent 1.4px);
+    background-size: 14px 14px;
+    border-radius: var(--radius-lg);
+  }
+
+  .clock__city {
+    color: var(--color-text-muted);
+  }
+
+  .clock__time {
+    font-family: var(--font-display);
+    font-size: var(--text-clock);
+    font-weight: var(--weight-bold);
+    line-height: 0.9;
+  }
+
+  /* The digits always read left to right, but sit on the reading side. */
+  .hero[data-locale='ar'] .clock__time {
+    text-align: right;
+  }
+
+  .clock__zone {
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+  }
+
+  /* ----- Résumé ----- */
+
+  .resume {
+    flex: 1 1 9.375rem;
+    min-width: 0;
+    min-height: 9.375rem;
+    padding: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-lg);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    border: var(--border-strong);
+    border-radius: var(--radius-lg);
+  }
+
+  .resume:hover {
+    color: var(--color-on-accent);
+    filter: brightness(0.94);
+  }
+
+  .resume__action {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    font-weight: var(--weight-bold);
+  }
+</style>

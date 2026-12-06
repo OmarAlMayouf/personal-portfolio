@@ -1,0 +1,101 @@
+---
+/**
+ * A short, silent, looping clip on a coloured tile.
+ *
+ * What the page ships is the still picture; src/scripts/loop-video.ts swaps
+ * the clip in only when the tile nears the screen, and lets only one clip on
+ * the page play at a time (two together slow the whole page down). The
+ * picture carries the description, so the clip itself is hidden from screen
+ * readers.
+ */
+import { Image } from 'astro:assets';
+
+import type { Loop } from '@/data/projects';
+import { pick, type Locale } from '@/i18n';
+
+interface Props {
+  loop: Loop;
+  locale: Locale;
+  /** The colour behind the clip. */
+  tile: 'lime' | 'indigo' | 'coral';
+  /** `wide` is 16:10, `tall` is 5:4. */
+  shape: 'wide' | 'tall';
+  /** How wide the picture is shown, so the browser can pick the right file. */
+  sizes: string;
+}
+
+const { loop, locale, tile, shape, sizes } = Astro.props;
+---
+
+<div class:list={['loop', `loop--${tile}`, `loop--${shape}`]}>
+  <Image
+    class="loop__media"
+    src={loop.poster}
+    alt={pick(loop.alt, locale)}
+    widths={[480, 800, loop.poster.width]}
+    sizes={sizes}
+    loading="lazy"
+    decoding="async"
+  />
+  <video
+    class="loop__media loop__video"
+    data-loop-video
+    data-src={loop.video}
+    muted
+    playsinline
+    disablepictureinpicture
+    preload="none"
+    tabindex="-1"
+    aria-hidden="true"></video>
+</div>
+
+<script>
+  import { initLoopVideos } from '@/scripts/loop-video';
+
+  initLoopVideos();
+</script>
+
+<style>
+  .loop {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+  }
+
+  .loop--wide {
+    aspect-ratio: 16 / 10;
+  }
+
+  .loop--tall {
+    aspect-ratio: 5 / 4;
+  }
+
+  .loop--lime {
+    background: var(--color-tile-lime);
+  }
+
+  .loop--indigo {
+    background: var(--color-tile-indigo);
+  }
+
+  .loop--coral {
+    background: var(--color-tile-coral);
+  }
+
+  .loop__media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .loop__video {
+    opacity: 0;
+    transition: opacity var(--duration-base) linear;
+  }
+
+  .loop__video[data-playing] {
+    opacity: 1;
+  }
+</style>

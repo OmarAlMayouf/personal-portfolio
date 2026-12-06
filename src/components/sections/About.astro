@@ -1,0 +1,175 @@
+---
+/**
+ * The About section: the portrait, a short introduction and a few facts.
+ * The words come from src/data/profile.ts.
+ */
+import { Image } from 'astro:assets';
+
+import portrait from '@/assets/portrait/omar-almayouf.png';
+import Section from '@/components/layout/Section.astro';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { site } from '@/config/site';
+import { profile } from '@/data/profile';
+import { pick, ui, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui(locale);
+const { about } = profile;
+---
+
+<Section id="about" locale={locale}>
+  <div class="tile about">
+    <div class="portrait">
+      <Image
+        class="portrait__image"
+        src={portrait}
+        alt={t.a11y.portrait}
+        widths={[320, 480, 720]}
+        sizes="(max-width: 740px) 90vw, 240px"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+
+    <div class="about__text">
+      <h3 class="about__headline">{pick(about.headline, locale)}</h3>
+      {pick(about.paragraphs, locale).map((paragraph) => <p class="about__paragraph">{paragraph}</p>)}
+
+      <div class="about__links">
+        {
+          site.profiles.map((link) => (
+            <Button href={link.href} size="xs" external locale={locale} lang="en">
+              {link.label}
+              <Icon name="arrow-up-right" size={14} />
+            </Button>
+          ))
+        }
+      </div>
+    </div>
+
+    <dl class="facts">
+      {
+        about.facts.map((fact) => (
+          <div class="fact">
+            <dt>{pick(fact.label, locale)}</dt>
+            {/* A fact written in Latin letters (a package name) is not mirrored in Arabic. */}
+            {fact.latin ? (
+              <dd class="latin-line" lang="en" dir="ltr">
+                {pick(fact.value, locale)}
+              </dd>
+            ) : (
+              <dd>{pick(fact.value, locale)}</dd>
+            )}
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</Section>
+
+<style>
+  .about {
+    padding: var(--space-xl);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xl) var(--space-2xl);
+  }
+
+  /* ----- Portrait: a cut-out photo standing on an indigo tile ----- */
+
+  .portrait {
+    position: relative;
+    flex: 0 1 15rem;
+    min-height: 18.75rem;
+    overflow: hidden;
+    background: var(--color-tile-indigo);
+    border-radius: var(--radius-md);
+  }
+
+  .portrait__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 100%;
+  }
+
+  /* Once the tile stacks, the portrait takes the full width and shows the whole photo. */
+  @media (max-width: 740px) {
+    .portrait {
+      flex: 1 1 100%;
+      min-height: 23.75rem;
+    }
+
+    .portrait__image {
+      object-fit: contain;
+    }
+  }
+
+  /* ----- Words ----- */
+
+  .about__text {
+    flex: 2 1 20rem;
+    min-width: 0;
+  }
+
+  .about__headline {
+    max-width: 40rem;
+    font-size: var(--text-title-xl);
+    font-weight: var(--weight-heavy);
+    line-height: var(--leading-title);
+    letter-spacing: var(--tracking-tight);
+    text-wrap: balance;
+  }
+
+  .about__paragraph {
+    max-width: 40rem;
+    margin-block-start: 0.875rem;
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+    line-height: var(--leading-relaxed);
+    text-wrap: pretty;
+  }
+
+  .about__headline + .about__paragraph {
+    margin-block-start: 1.25rem;
+  }
+
+  .about__links {
+    margin-block-start: var(--space-lg);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-sm);
+  }
+
+  /* ----- Facts ----- */
+
+  .facts {
+    flex: 1 1 15rem;
+    min-width: 0;
+    align-self: flex-start;
+    border-block-end: var(--border-hairline);
+  }
+
+  .fact {
+    padding-block: 0.875rem;
+    border-block-start: var(--border-hairline);
+  }
+
+  .fact dt {
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+  }
+
+  .fact dd {
+    margin-block-start: var(--space-3xs);
+    font-weight: var(--weight-medium);
+  }
+</style>

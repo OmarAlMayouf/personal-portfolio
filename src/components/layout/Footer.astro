@@ -1,0 +1,48 @@
+---
+/** The closing line: copyright and a way back to the top. */
+import Icon from '@/components/ui/Icon.astro';
+import { profile } from '@/data/profile';
+import { pick, ui, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui(locale);
+
+// Read when the site is built, so the year stays current with each deploy.
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <p>© {year} {pick(profile.name.full, locale)}</p>
+  <a class="footer__top" href="#top">
+    {t.actions.backToTop}
+    <Icon name="arrow-up" size={14} />
+  </a>
+</footer>
+
+<style>
+  .footer {
+    width: 100%;
+    max-width: var(--page-max);
+    margin-inline: auto;
+    padding: var(--space-lg) clamp(1.5rem, 4.7vw, 4.25rem) var(--space-xl);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xs) var(--space-xl);
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+  }
+
+  .footer__top {
+    min-height: var(--tap-target);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-weight: var(--weight-semibold);
+  }
+</style>

@@ -1,0 +1,413 @@
+---
+/**
+ * The live rate-limiter demo: a dark "console" with a small stage where a
+ * gatekeeper lets requests through or refuses them, the annotation that
+ * makes it happen, a button to send a request, and the server's answers.
+ *
+ * Coming from React: there is no state in this file. It only lays out every
+ * element the demo will ever need (the three slots, the four console lines,
+ * the six pictures of the gatekeeper). src/scripts/demo fills them in and
+ * shows or hides them when the visitor presses the button.
+ *
+ * The stage always runs left to right, in both languages: a request travels
+ * the same way the code reads.
+ */
+import { Image } from 'astro:assets';
+
+import crouch from '@/assets/mascot/gatekeeper/crouch.png';
+import idleBlink from '@/assets/mascot/gatekeeper/idle-blink.png';
+import idle from '@/assets/mascot/gatekeeper/idle.png';
+import jump from '@/assets/mascot/gatekeeper/jump.png';
+import laugh from '@/assets/mascot/gatekeeper/laugh.png';
+import stop from '@/assets/mascot/gatekeeper/stop.png';
+import Button from '@/components/ui/Button.astro';
+import { demoRule } from '@/config/demo';
+import { localeInfo, ui, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui(locale);
+const info = localeInfo[locale];
+
+// One picture per pose. The script shows one at a time through `data-pose`.
+const poses = [
+  { name: 'idle', image: idle },
+  { name: 'blink', image: idleBlink },
+  { name: 'crouch', image: crouch },
+  { name: 'jump', image: jump },
+  { name: 'stop', image: stop },
+  { name: 'laugh', image: laugh },
+];
+
+// The sentences the script needs, in this page's language.
+const messages = JSON.stringify({ status: t.demo.status, says: t.demo.says });
+
+const slots = Array.from({ length: demoRule.limit });
+// The console shows the newest answer plus the three before it.
+const logRows = Array.from({ length: 4 });
+---
+
+<div class="demo" data-rate-limiter-demo data-messages={messages} role="group" aria-labelledby="demo-title">
+  <div class="demo__head">
+    <p id="demo-title" class="label demo__title">{t.demo.title}</p>
+    <p class="demo__note">{t.demo.note}</p>
+  </div>
+
+  <div class="stage" dir="ltr" data-demo-stage>
+    {/* What the gatekeeper is saying. Decoration: the outcome is announced separately below. */}
+    <p class="stage__says" lang={info.lang} dir={info.dir} aria-hidden="true" data-demo-says>{t.demo.says.idle}</p>
+
+    <span class="stage__track" aria-hidden="true"></span>
+    <span class="ball ball--queued-1" aria-hidden="true"></span>
+    <span class="ball ball--queued-2" aria-hidden="true"></span>
+    <span class="ball ball--queued-3" aria-hidden="true"></span>
+    <span class="ball ball--next" aria-hidden="true" data-demo-ball></span>
+    {slots.map((_, index) => <span class:list={['ball', 'ball--passed', `ball--passed-${index + 1}`]} aria-hidden="true" data-demo-passed />)}
+
+    <button class="gatekeeper" type="button" data-gatekeeper data-pose="idle" data-here="false" aria-label={t.demo.gatekeeperLabel}>
+      <span class="gatekeeper__shadow" data-gatekeeper-shadow></span>
+      <span class="gatekeeper__body" data-gatekeeper-body>
+        <span class="gatekeeper__breath">
+          {
+            poses.map((pose) => (
+              <Image
+                class:list={['gatekeeper__pose', `gatekeeper__pose--${pose.name}`]}
+                src={pose.image}
+                alt=""
+                width={186}
+                loading="eager"
+                decoding="async"
+                fetchpriority="low"
+                draggable="false"
+              />
+            ))
+          }
+        </span>
+      </span>
+    </button>
+  </div>
+
+  {/* Kept on exact lines on purpose: inside <pre>, every space and line break is printed. */}
+  <pre class="panel code" lang="en" dir="ltr"><code><span class="code__keyword">@RateLimit</span>(limit = {demoRule.limit}, duration = {demoRule.windowSeconds}, key = <span class="code__string">"#phone"</span>)
+<span class="code__keyword">@PostMapping</span>(<span class="code__string">"/send-otp"</span>)
+public String sendOtp(<span class="code__keyword">@RequestParam</span> String phone) &#123; ... &#125;</code></pre>
+
+  <div class="demo__controls">
+    <Button variant="accent" data-demo-send>{t.demo.send}</Button>
+    <div class="slots" aria-hidden="true">
+      {slots.map(() => <span class="slot" data-demo-slot />)}
+    </div>
+    <p class="demo__status" data-demo-status>{t.demo.status.full}</p>
+  </div>
+
+  <div class="panel log" lang="en" dir="ltr">
+    <p class="log__hint" lang={info.lang} dir={info.dir} data-demo-hint>{t.demo.hint}</p>
+    {logRows.map(() => <p class="log__row" data-demo-log-row hidden />)}
+  </div>
+
+  {/* Read out by screen readers when a request is answered; never visible. */}
+  <p class="visually-hidden" aria-live="polite" data-demo-announce></p>
+</div>
+
+<script>
+  import { initRateLimiterDemo } from '@/scripts/demo/rate-limiter-demo';
+
+  initRateLimiterDemo();
+</script>
+
+<style>
+  .demo {
+    /* Inside the console, links and focus rings use the colour that shows on dark. */
+    --color-link: var(--color-console-link);
+
+    flex: 1 1 27.5rem;
+    min-width: 0;
+    padding: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    background: var(--color-console);
+    color: var(--color-console-text);
+    border-radius: var(--radius-md);
+  }
+
+  .demo__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2xs) var(--space-sm);
+  }
+
+  .demo__title {
+    color: var(--color-console-keyword);
+    font-weight: var(--weight-semibold);
+  }
+
+  .demo__note {
+    color: var(--color-console-text-muted);
+    font-size: var(--text-xs);
+  }
+
+  .panel {
+    background: var(--color-console-raised);
+    border-radius: var(--radius-sm);
+  }
+
+  /* ----- The stage ----- */
+
+  .stage {
+    position: relative;
+    flex: none;
+    height: 12.75rem;
+    overflow: hidden;
+    background: var(--color-console-raised);
+    border-radius: var(--radius-sm);
+  }
+
+  .stage__says {
+    position: absolute;
+    inset: 0.625rem 0.875rem auto;
+    font-size: var(--text-xs);
+    line-height: 1.25rem;
+    text-align: center;
+    opacity: 0;
+    transition: opacity var(--duration-base) linear;
+  }
+
+  /* It only speaks while it is standing there. */
+  .stage:has(.gatekeeper[data-here='true']) .stage__says {
+    opacity: 1;
+  }
+
+  .stage__track {
+    position: absolute;
+    inset: auto 0.875rem 1.25rem;
+    height: 0.75rem;
+    background: var(--color-console-text);
+    border-radius: var(--radius-pill);
+  }
+
+  /* A request: one waiting to go, three queued behind it, up to three that got through. */
+  .ball {
+    position: absolute;
+    bottom: 1.875rem;
+    width: 1.125rem;
+    height: 1.125rem;
+    background: var(--color-request);
+    border-radius: 50%;
+  }
+
+  .ball--queued-1 {
+    left: 22px;
+  }
+
+  .ball--queued-2 {
+    left: 42px;
+  }
+
+  .ball--queued-3 {
+    left: 62px;
+  }
+
+  .ball--next {
+    left: 82px;
+  }
+
+  /* A request that passed shows up at the far end just as the rolling one gets there. */
+  .ball--passed {
+    opacity: 0;
+  }
+
+  .ball--passed[data-on] {
+    opacity: 1;
+    transition: opacity var(--duration-fast) linear 700ms;
+  }
+
+  .ball--passed-1 {
+    right: 22px;
+  }
+
+  .ball--passed-2 {
+    right: 42px;
+  }
+
+  .ball--passed-3 {
+    right: 62px;
+  }
+
+  /* ----- The gatekeeper (moves come from src/scripts/mascot/gatekeeper.ts) ----- */
+
+  .gatekeeper {
+    position: absolute;
+    left: calc(55% - 38px);
+    bottom: 31px;
+    width: 93px;
+    height: 108px;
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    /* Waits under the track until the script calls it up. While it is down
+       there it is also hidden, so the Tab key cannot land on something
+       nobody can see; the delay lets it finish ducking out of sight first. */
+    transform: translateY(150px);
+    visibility: hidden;
+    transition: visibility 0s linear 400ms;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .gatekeeper[data-here='true'] {
+    transform: none;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .gatekeeper:hover {
+    filter: brightness(1.05);
+  }
+
+  .gatekeeper__shadow {
+    position: absolute;
+    inset: auto 30% -4px 16%;
+    height: 9px;
+    background: var(--color-console-shadow);
+    border-radius: 50%;
+    filter: blur(2.5px);
+  }
+
+  /* Squash and stretch pivot on its feet. */
+  .gatekeeper__body,
+  .gatekeeper__breath {
+    position: absolute;
+    inset: 0;
+    transform-origin: 41% 100%;
+  }
+
+  .gatekeeper__breath {
+    animation: breathe 3.4s ease-in-out infinite;
+  }
+
+  @keyframes breathe {
+    50% {
+      transform: scale(0.992, 1.022);
+    }
+  }
+
+  /* All six pictures sit on top of each other; only the current pose shows. */
+  .gatekeeper__pose {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    -webkit-user-drag: none;
+  }
+
+  .gatekeeper[data-pose='idle'] .gatekeeper__pose--idle,
+  .gatekeeper[data-pose='crouch'] .gatekeeper__pose--crouch,
+  .gatekeeper[data-pose='jump'] .gatekeeper__pose--jump,
+  .gatekeeper[data-pose='stop'] .gatekeeper__pose--stop,
+  .gatekeeper[data-pose='laugh'] .gatekeeper__pose--laugh {
+    opacity: 1;
+  }
+
+  .gatekeeper[data-pose='idle'][data-blink] .gatekeeper__pose--idle {
+    opacity: 0;
+  }
+
+  .gatekeeper[data-pose='idle'][data-blink] .gatekeeper__pose--blink {
+    opacity: 1;
+  }
+
+  /* ----- The annotation ----- */
+
+  .code {
+    margin: 0;
+    padding: 0.875rem var(--space-md);
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1.7;
+    text-align: left;
+  }
+
+  .code code {
+    font: inherit;
+  }
+
+  .code__keyword {
+    color: var(--color-console-keyword);
+  }
+
+  .code__string {
+    color: var(--color-console-string);
+  }
+
+  /* ----- Send button, slots, countdown ----- */
+
+  .demo__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm) var(--space-md);
+  }
+
+  .slots {
+    display: flex;
+    gap: 0.375rem;
+  }
+
+  .slot {
+    width: 1.125rem;
+    height: 1.125rem;
+    background: var(--color-console-ok);
+    border-radius: 4px;
+  }
+
+  .slot[data-used] {
+    background: var(--color-console-slot-empty);
+  }
+
+  .demo__status {
+    color: var(--color-console-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  /* ----- The server's answers ----- */
+
+  .log {
+    flex: 1 1 auto;
+    min-height: 8.25rem;
+    padding: 0.875rem var(--space-md);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    line-height: 1.8;
+    text-align: left;
+  }
+
+  .log__hint {
+    color: var(--color-console-comment);
+    text-align: start;
+  }
+
+  /* The hint is a sentence, so in Arabic it is set in the reading font. */
+  .log__hint:lang(ar) {
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+  }
+
+  .log__row[data-result='ok'] {
+    color: var(--color-console-ok);
+  }
+
+  .log__row[data-result='limited'] {
+    color: var(--color-console-error);
+  }
+</style>

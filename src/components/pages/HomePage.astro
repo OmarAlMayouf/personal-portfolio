@@ -1,0 +1,48 @@
+---
+/**
+ * The home page, assembled from its sections. Both language pages render
+ * this same component; only the `locale` they pass in differs.
+ *
+ * To reorder, add or remove a section, change the list inside <main> (and
+ * src/config/sections.ts, which numbers them).
+ */
+import Footer from '@/components/layout/Footer.astro';
+import Header from '@/components/layout/Header.astro';
+import RopeMascot from '@/components/mascot/RopeMascot.astro';
+import About from '@/components/sections/About.astro';
+import Contact from '@/components/sections/Contact.astro';
+import Experience from '@/components/sections/Experience.astro';
+import Hero from '@/components/sections/Hero.astro';
+import Work from '@/components/sections/Work.astro';
+import type { Locale } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<BaseLayout locale={locale}>
+  <RopeMascot locale={locale} />
+  <Header locale={locale} />
+
+  <main id="main" class="page-column main">
+    <Hero locale={locale} />
+    <Work locale={locale} />
+    <Experience locale={locale} />
+    <About locale={locale} />
+    <Contact locale={locale} />
+  </main>
+
+  <Footer locale={locale} />
+</BaseLayout>
+
+<style>
+  .main {
+    padding-block-start: var(--space-xs);
+    display: flex;
+    flex-direction: column;
+  }
+</style>

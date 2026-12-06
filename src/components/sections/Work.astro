@@ -1,0 +1,58 @@
+---
+/**
+ * The Work section, in three tiers: the open-source library with its live
+ * demo, the two halves of the graduation project, then five smaller projects.
+ * What is shown comes from src/data/projects.ts.
+ */
+import Section from '@/components/layout/Section.astro';
+import TextLink from '@/components/ui/TextLink.astro';
+import FeaturedProject from '@/components/work/FeaturedProject.astro';
+import ProjectCard from '@/components/work/ProjectCard.astro';
+import ShowcaseCard from '@/components/work/ShowcaseCard.astro';
+import { site } from '@/config/site';
+import { more, showcase, workLead } from '@/data/projects';
+import { pick, ui, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui(locale);
+---
+
+<Section id="work" locale={locale} lead={pick(workLead, locale)}>
+  <FeaturedProject locale={locale} />
+
+  <div class="grid grid--showcase">
+    {showcase.map((project) => <ShowcaseCard project={project} locale={locale} />)}
+  </div>
+
+  <div class="grid grid--more">
+    {more.map((project) => <ProjectCard project={project} locale={locale} />)}
+  </div>
+
+  <p class="all">
+    <TextLink href={site.links.github} external locale={locale}>{t.actions.allRepositories}</TextLink>
+  </p>
+</Section>
+
+<style>
+  /* Each grid fits as many columns as have room and wraps the rest: no breakpoints needed. */
+  .grid {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  .grid--showcase {
+    grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+  }
+
+  .grid--more {
+    grid-template-columns: repeat(auto-fit, minmax(min(12.5rem, 100%), 1fr));
+  }
+
+  .all {
+    padding-inline: var(--space-xs);
+  }
+</style>

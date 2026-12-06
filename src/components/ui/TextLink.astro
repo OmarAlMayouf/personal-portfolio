@@ -1,0 +1,46 @@
+---
+/**
+ * A plain text link with a small icon after it:
+ *
+ *   <TextLink href={project.repo} external locale={locale}>Code</TextLink>
+ *   <TextLink href={site.resumePath} icon="download" download>Résumé</TextLink>
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+import { localeInfo, ui, type Locale } from '@/i18n';
+
+import Icon from './Icon.astro';
+import type { IconName } from './icons';
+import { newTabAttributes } from './links';
+
+type Props = {
+  href: string;
+  /** The arrow pointing up and to the right is the usual sign for "leaves this page". */
+  icon?: IconName;
+  /** The link leaves this site: it opens in a new tab, safely. Needs `locale` for the screen-reader note. */
+  external?: boolean;
+  locale?: Locale;
+  class?: string;
+} & Omit<HTMLAttributes<'a'>, 'class' | 'href'>;
+
+const { href, icon = 'arrow-up-right', external = false, locale, class: className, ...rest } = Astro.props;
+---
+
+<a class:list={['text-link', className]} href={href} {...(external ? newTabAttributes : {})} {...rest}>
+  {/* The words are one box and the icon another, so the gap between them is always the same. */}
+  <span>
+    <slot />
+    {external && locale && <span class="visually-hidden" lang={localeInfo[locale].lang}>({ui(locale).a11y.newTab})</span>}
+  </span>
+  <Icon name={icon} size={14} />
+</a>
+
+<style>
+  .text-link {
+    min-height: var(--tap-target);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-weight: var(--weight-semibold);
+  }
+</style>

@@ -1,0 +1,77 @@
+---
+/** A medium project tile: a looping clip, what the project is, what it is built with. */
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import LoopVideo from '@/components/ui/LoopVideo.astro';
+import type { ShowcaseProject } from '@/data/projects';
+import { pick, ui, type Locale } from '@/i18n';
+
+interface Props {
+  project: ShowcaseProject;
+  locale: Locale;
+}
+
+const { project, locale } = Astro.props;
+const t = ui(locale);
+---
+
+<article class="tile showcase">
+  <LoopVideo loop={project.loop} locale={locale} tile={project.tile} shape="tall" sizes="(max-width: 720px) 90vw, 620px" />
+
+  <div class="showcase__body">
+    <p class="label label--sm showcase__kind">{pick(project.kind, locale)}</p>
+    <h3 class="showcase__title latin-line" lang="en" dir="ltr">{project.title}</h3>
+    <p class="showcase__summary">{pick(project.summary, locale)}</p>
+    <p class="showcase__stack latin-line" lang="en" dir="ltr">{project.stack.join(' · ')}</p>
+    <p class="showcase__links">
+      <Button href={project.repo} size="xs" external locale={locale}>
+        {t.actions.codeOnGithub}
+        <Icon name="arrow-up-right" size={14} />
+      </Button>
+    </p>
+  </div>
+</article>
+
+<style>
+  .showcase {
+    min-width: 0;
+    padding: 1.25rem 1.25rem 1.75rem;
+  }
+
+  .showcase__body {
+    padding-inline: var(--space-xs);
+  }
+
+  .showcase__kind {
+    margin-block-start: var(--space-lg);
+    color: var(--color-link);
+  }
+
+  .showcase__title {
+    margin-block-start: 0.625rem;
+    font-size: var(--text-title-lg);
+    font-weight: var(--weight-heavy);
+    line-height: var(--leading-title);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .showcase__summary {
+    max-width: 33.75rem;
+    margin-block-start: 0.625rem;
+    color: var(--color-text-muted);
+    line-height: var(--leading-relaxed);
+    text-wrap: pretty;
+  }
+
+  .showcase__stack {
+    margin-block-start: 0.875rem;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    line-height: 1.6;
+  }
+
+  .showcase__links {
+    margin-block-start: 0.875rem;
+  }
+</style>

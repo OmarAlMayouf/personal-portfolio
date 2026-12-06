@@ -1,0 +1,1556 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Version 7, home page: designed for ultra-wide screens too</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300..800&amp;family=Handjet:wght@400..800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#EFEFEA}
+body:has(.v2.dark){background:#0A0A0C}
+h1,h2,h3,p,dl,dd,ul,figure{margin:0}
+ul{padding:0;list-style:none}
+img,video{display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.v2{--bg:#EFEFEA;--tile:#FFFFFF;--tile2:#E6E6E0;--ink:#0F1012;--muted:#5A5C62;--line:rgba(15,16,18,.16);--link:#3B2DEB;--inv-bg:#0F1012;--inv-ink:#F3F3EE;--inv-muted:#B4B5BB}
+.v2.dark{--bg:#0A0A0C;--tile:#161618;--tile2:#222226;--ink:#F3F3EE;--muted:#A6A7AD;--line:rgba(243,243,238,.18);--link:#A69EFF;--inv-bg:#F3F3EE;--inv-ink:#0F1012;--inv-muted:#55575D}
+.v2{position:relative;isolation:isolate}
+.v2::before{content:"";display:none;position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:1440px;margin-left:-720px;background:var(--bg)}
+@media (min-width:1500px){.v2.field{background-image:radial-gradient(circle,var(--line) 1.3px,transparent 1.5px)!important;background-size:16px 16px!important}.v2.field::before{display:block}}
+.v2 ::selection{background:#C4F23A;color:#0F1012}
+.v2 .lime::selection,.v2 .lime ::selection{background:#0F1012;color:#C4F23A}
+.v2 img,.v2 video{-webkit-user-select:none;user-select:none}
+.v2 a:hover{color:var(--link)}
+.v2 a.cta:hover,.v2 button.cta:hover{color:#0F1012;filter:brightness(.94)}
+.v2 a:focus-visible,.v2 button:focus-visible,.v2 input:focus-visible,.v2 textarea:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+.v2 .pulse{animation:v2pulse 1.8s ease-in-out infinite}
+@keyframes v2pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.v2 .portrait{flex:0 1 240px;min-height:300px}
+.v2 .portrait img{object-fit:cover}
+.v2 .show-md,.v2 .show-sm,.v2 .v6menu{display:none}
+@media (max-width:900px){.v2 .hide-md{display:none!important}.v2 .show-md{display:inline-flex}.v2 .v6menu{display:flex}}
+@media (max-width:740px){.v2 .portrait{flex:1 1 100%;min-height:380px}.v2 .portrait img{object-fit:contain}}
+@media (max-width:520px){.v2 .hide-sm{display:none!important}.v2 .show-sm{display:flex}}
+@media (max-width:400px){.v2 .v6head{column-gap:12px!important}.v2 .v6logo{font-size:27px!important}}
+.v2 .v6row{min-height:64px;padding:0 20px;display:flex;align-items:center;gap:16px;background:var(--tile);border:0;border-radius:20px;color:inherit;cursor:pointer;text-align:start;font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1;animation:v6row 340ms cubic-bezier(.2,.8,.2,1) both}
+.v2 .v6link{background:none;border:0;padding:0;color:inherit;cursor:pointer;text-align:start;-webkit-tap-highlight-color:transparent}
+.v2 button.v6link:hover,.v2 button.v6row:hover{color:var(--link)}
+.v2 button.v6link.cta:hover{color:#0F1012}
+.v2 .v6num{font-family:Handjet,'Courier New',monospace;font-size:22px;font-weight:600;letter-spacing:0;color:var(--link)}
+.v2 .v6go{margin-inline-start:auto;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;color:var(--muted)}
+.v2 [dir="rtl"] .v6go{transform:scaleX(-1)}
+.v2 .v6ctl{gap:8px;align-items:center;animation:v6row 340ms cubic-bezier(.2,.8,.2,1) 180ms both}
+@keyframes v6row{0%{opacity:0;transform:translateY(-10px)}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.v2 .pulse{animation:none}.v2 .v3stage *{animation:none!important}.v2 .v3pivot,.v2 .v3in,.v2 .v5rbreath,.v2 .v6row,.v2 .v6ctl{animation:none}.v2 .v3kick,.v2 .v3drop,.v2 .v3away{transition:none}}
+.v2 .v3guard:hover{filter:brightness(1.05)}
+@keyframes v3passA{0%{left:82px;opacity:1}38%{left:calc(55% - 42px);opacity:1}60%{left:calc(55% + 26px);opacity:1}82%{left:max(calc(55% + 42px),calc(100% - 96px));opacity:0}83%{left:82px;opacity:0}100%{left:82px;opacity:1}}
+@keyframes v3passB{0%{left:82px;opacity:1}38%{left:calc(55% - 42px);opacity:1}60%{left:calc(55% + 26px);opacity:1}82%{left:max(calc(55% + 42px),calc(100% - 96px));opacity:0}83%{left:82px;opacity:0}100%{left:82px;opacity:1}}
+@keyframes v3bounceA{0%,100%{left:82px}40%{left:max(82px,calc(55% - 42px))}55%{left:max(82px,calc(55% - 62px))}68%{left:max(82px,calc(55% - 50px))}}
+@keyframes v3bounceB{0%,100%{left:82px}40%{left:max(82px,calc(55% - 42px))}55%{left:max(82px,calc(55% - 62px))}68%{left:max(82px,calc(55% - 50px))}}
+.v2 .v3rig{--mw:clamp(84px,8vw,118px);--rx:clamp(15px,3.4vw,46px);position:sticky;top:0;z-index:40;height:0;overflow-x:clip;pointer-events:none}
+.v2 .v3pivot{position:absolute;top:0;width:0;height:0;transform-origin:0 0;animation:v3sway 3.8s ease-in-out infinite}
+.v2 .v3rig[dir="ltr"] .v3pivot{right:max(var(--rx),calc((100% - 1440px) / 2 + 46px))}
+.v2 .v3rig[dir="rtl"] .v3pivot{left:max(var(--rx),calc((100% - 1440px) / 2 + 46px))}
+.v2 .v3kick{position:absolute;top:0;left:0;width:0;height:0;transform-origin:0 0;transform:rotate(calc(var(--kick,0) * 1deg));transition:transform 700ms cubic-bezier(.3,1.8,.5,1)}
+.v2 .v3drop{position:absolute;top:0;left:0;width:0;height:0;transform:translateY(var(--len,100px));transition:transform 300ms cubic-bezier(.22,1,.36,1)}
+.v2 .v3in{position:absolute;top:0;left:0;width:0;height:0;animation:v3in 1100ms cubic-bezier(.25,1.25,.4,1) 300ms both}
+.v2 .v3rope{position:absolute;left:-2px;bottom:calc(var(--mw) * -.09);width:4px;height:2600px;border-radius:2px;background:repeating-linear-gradient(-38deg,#DDAE72 0 3px,#B98445 3px 6px);box-shadow:0 0 0 1px rgba(40,26,8,.2)}
+.v2 .v3fig{position:absolute;top:0;width:var(--mw);aspect-ratio:359/542;filter:drop-shadow(0 6px 9px rgba(15,16,18,.22))}
+.v2 .v3rig[dir="ltr"] .v3fig{right:calc(var(--mw) * -.365)}
+.v2 .v3rig[dir="rtl"] .v3fig{left:calc(var(--mw) * -.365)}
+.v2 .v3pose{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;transition:opacity 70ms linear;user-select:none;-webkit-user-drag:none}
+.v2 .v3rig[dir="ltr"] .v3pose{transform:scaleX(-1)}
+.v2 .v3fig[data-pose="hang"] .v3p-hang,.v2 .v3fig[data-pose="slide"] .v3p-slide,.v2 .v3fig[data-pose="wave"] .v3p-wave,.v2 .v3fig[data-pose="banana"] .v3p-banana{opacity:1;transition-duration:0s}
+.v2 .v3fig[data-pose="hang"][data-blink="1"] .v3p-hang{opacity:0;transition-duration:0s}
+.v2 .v3fig[data-pose="hang"][data-blink="1"] .v3p-blink{opacity:1;transition-duration:0s}
+.v2 .v5bounce{position:absolute;top:0;left:0;width:0;height:0}
+.v2 .v5rb,.v2 .v5rbreath{position:absolute;top:0;left:0;width:100%;height:100%}
+.v2 .v3rig[dir="rtl"] .v5rb,.v2 .v3rig[dir="rtl"] .v5rbreath{transform-origin:36.5% 2%}
+.v2 .v3rig[dir="ltr"] .v5rb,.v2 .v3rig[dir="ltr"] .v5rbreath{transform-origin:63.5% 2%}
+.v2 .v5rbreath{animation:v5rbreath 3.6s ease-in-out infinite}
+.v2 .v3fig[data-pose="banana"] .v5rbreath{animation:v5chew .52s ease-in-out infinite}
+.v2 .v3guard{transform:translateY(150px)}
+.v2 .v3guard[data-here="1"]{transform:none}
+.v2 .v5shadow{position:absolute;left:16%;right:30%;bottom:-4px;height:9px;border-radius:50%;background:rgba(10,10,14,.5);filter:blur(2.5px)}
+.v2 .v5body,.v2 .v5breath{position:absolute;top:0;left:0;width:100%;height:100%;transform-origin:41% 100%}
+.v2 .v5breath{animation:v5breath 3.4s ease-in-out infinite}
+.v2 .v5g{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;user-select:none;-webkit-user-drag:none}
+.v2 .v3guard[data-pose="idle"] .v5g-idle,.v2 .v3guard[data-pose="crouch"] .v5g-crouch,.v2 .v3guard[data-pose="jump"] .v5g-jump,.v2 .v3guard[data-pose="stop"] .v5g-stop,.v2 .v3guard[data-pose="laugh"] .v5g-laugh{opacity:1}
+.v2 .v3guard[data-pose="idle"][data-blink="1"] .v5g-idle{opacity:0}
+.v2 .v3guard[data-pose="idle"][data-blink="1"] .v5g-blink{opacity:1}
+@keyframes v5breath{0%,100%{transform:scale(1,1)}50%{transform:scale(.992,1.022)}}
+@keyframes v5rbreath{0%,100%{transform:scale(1,1)}50%{transform:scale(.99,1.016)}}
+@keyframes v5chew{0%,100%{transform:scale(1,1)}50%{transform:scale(1.014,.984)}}
+.v2 .v3hit{position:absolute;top:22%;bottom:0;width:50%;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+.v2 .v3rig[dir="ltr"] .v3hit{right:34%}
+.v2 .v3rig[dir="rtl"] .v3hit{left:34%}
+@media (max-width:520px){.v2 .v3rig{--mw:56px;--rx:14px}.v2 .v3hit{top:10%;width:76%}.v2 .v3rig[dir="ltr"] .v3hit{right:12%}.v2 .v3rig[dir="rtl"] .v3hit{left:12%}}
+.v2 .v3away{position:absolute;top:0;left:0;width:0;height:0;transition:transform 560ms cubic-bezier(.5,0,.25,1)}
+.v2 .v3rig[data-away="1"] .v3away{transform:translateY(calc(-1 * (var(--len,100px) + var(--mw) * 1.7)))}
+@keyframes v3sway{0%,100%{transform:rotate(calc(var(--amp,1.5) * -1deg))}50%{transform:rotate(calc(var(--amp,1.5) * 1deg))}}
+@keyframes v3in{0%{transform:translateY(calc(-1 * (var(--len,100px) + var(--mw) * 1.7)))}100%{transform:translateY(0)}}
+</style>
+</helmet>
+<div id="top" class="{{ rootClass }}" ref="{{ rootRef }}" style="min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font-family: Alexandria, 'Segoe UI', Tahoma, sans-serif; font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased">
+
+<sc-if value="{{ monkey }}" hint-placeholder-val="{{ true }}">
+<div class="v3rig" dir="{{ dir }}" ref="{{ rigRef }}" aria-hidden="true">
+<div class="v3pivot">
+<div class="v3kick">
+<div class="v3drop">
+<div class="v3away">
+<div class="v3in">
+<div class="v5bounce">
+<span class="v3rope"></span>
+<div class="v3fig" data-pose="wave" ref="{{ figRef }}">
+<div class="v5rb">
+<div class="v5rbreath">
+<img class="v3pose v3p-hang" src="/_blob/39b1830d7984f3d21941532ea3ff5bf5" alt="" draggable="false">
+<img class="v3pose v3p-blink" src="/_blob/a2e572e071219e04820666ba5c4fdf01" alt="" draggable="false">
+<img class="v3pose v3p-slide" src="/_blob/c2f371244ef45ecde3b73797febe5da7" alt="" draggable="false">
+<img class="v3pose v3p-wave" src="/_blob/bc652523aa45bf620820e8c22586982f" alt="" draggable="false">
+<img class="v3pose v3p-banana" src="/_blob/36f51294fb67c77a9954aa23fa656938" alt="" draggable="false">
+</div>
+</div>
+<button type="button" class="v3hit" tabIndex="-1" title="{{ topLabel }}" onClick="{{ climb }}" onPointerEnter="{{ monkeyIn }}" onPointerLeave="{{ monkeyOut }}"></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isEn }}" hint-placeholder-val="{{ true }}">
+<div dir="ltr" lang="en" style="flex: 1 0 auto; display: flex; flex-direction: column">
+
+<header class="v6head" style="width: 100%; max-width: 1440px; margin: 0 auto; min-height: 88px; padding: 18px clamp(16px, 4.1666%, 60px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px">
+<button type="button" class="v6logo v6link" aria-label="Omar AlMayouf, home" style="min-height: 44px; display: inline-flex; align-items: center; gap: 10px; font-family: Handjet, 'Courier New', monospace; font-size: 32px; font-weight: 600; line-height: 1; letter-spacing: 0.03em" onClick="{{ goTop }}"><span>OMAR</span><span aria-hidden="true" style="width: 9px; height: 9px; background: var(--link)"></span><span lang="ar" dir="rtl" aria-hidden="true" style="letter-spacing: 0">عمر</span></button>
+<nav class="hide-md" aria-label="Primary" style="display: flex; align-items: center; gap: 0 32px; font-size: 15px; font-weight: 500; color: var(--muted)">
+<button type="button" class="v6link" style="min-height: 44px; display: inline-flex; align-items: center" onClick="{{ goWork }}">Work</button>
+<button type="button" class="v6link" style="min-height: 44px; display: inline-flex; align-items: center" onClick="{{ goExperience }}">Experience</button>
+<button type="button" class="v6link" style="min-height: 44px; display: inline-flex; align-items: center" onClick="{{ goAbout }}">About</button>
+<button type="button" class="v6link" style="min-height: 44px; display: inline-flex; align-items: center" onClick="{{ goContact }}">Contact</button>
+</nav>
+<div style="display: flex; align-items: center; gap: 10px">
+<div role="group" aria-label="Language" style="display: inline-flex; padding: 3px; background: var(--tile); border: 1px solid var(--line); border-radius: 999px">
+<button type="button" onClick="{{ toEn }}" aria-pressed="true" style="min-width: 48px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 14px; font-weight: 700; cursor: pointer">EN</button>
+<button type="button" onClick="{{ toAr }}" aria-pressed="false" aria-label="العربية" style="min-width: 48px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font-size: 17px; font-weight: 700; cursor: pointer">ع</button>
+</div>
+<button type="button" class="hide-sm" onClick="{{ toggleTheme }}" aria-label="Switch between light and dark mode" style="width: 50px; height: 50px; display: inline-flex; align-items: center; justify-content: center; background: var(--tile); border: 1px solid var(--line); border-radius: 999px; color: var(--ink); cursor: pointer"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex: 0 0 auto"><circle cx="10" cy="10" r="7" style="fill: none; stroke: currentColor; stroke-width: 1.6"></circle><path d="M10 3a7 7 0 0 1 0 14z" style="fill: currentColor"></path></svg></button>
+<button type="button" class="cta hide-sm lime v6link" style="min-height: 50px; padding: 0 22px; display: inline-flex; align-items: center; background: #C4F23A; color: #0F1012; border: 1.5px solid #0F1012; border-radius: 999px; font-size: 15px; font-weight: 700" onClick="{{ goContact }}">Let's talk</button>
+<button type="button" class="show-md" onClick="{{ toggleMenu }}" aria-expanded="{{ menuExpanded }}" aria-controls="v6menu" aria-label="Menu" style="width: 50px; height: 50px; align-items: center; justify-content: center; background: {{ burgerBg }}; border: 1px solid var(--line); border-radius: 999px; color: {{ burgerFg }}; cursor: pointer">
+<sc-if value="{{ menuClosed }}" hint-placeholder-val="{{ true }}">
+<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round"><path d="M3 6h14M3 10h14M3 14h14"></path></svg>
+</sc-if>
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round"><path d="M5 5l10 10M15 5 5 15"></path></svg>
+</sc-if>
+</button>
+</div>
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+<nav id="v6menu" class="v6menu" aria-label="Sections" style="flex: 1 1 100%; flex-direction: column; gap: 8px; padding: 6px 0 4px">
+<button type="button" class="v6row" style="animation-delay: 0ms" onClick="{{ goWork }}"><span class="v6num" aria-hidden="true">01</span><span>Work</span><svg class="v6go" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></button>
+<button type="button" class="v6row" style="animation-delay: 45ms" onClick="{{ goExperience }}"><span class="v6num" aria-hidden="true">02</span><span>Experience</span><svg class="v6go" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></button>
+<button type="button" class="v6row" style="animation-delay: 90ms" onClick="{{ goAbout }}"><span class="v6num" aria-hidden="true">03</span><span>About</span><svg class="v6go" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></button>
+<button type="button" class="v6row" style="animation-delay: 135ms" onClick="{{ goContact }}"><span class="v6num" aria-hidden="true">04</span><span>Contact</span><svg class="v6go" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></button>
+<div class="show-sm v6ctl">
+<button type="button" class="cta lime v6link" style="flex: 1 1 auto; min-height: 56px; padding: 0 22px; display: inline-flex; align-items: center; justify-content: center; background: #C4F23A; color: #0F1012; border: 1.5px solid #0F1012; border-radius: 999px; font-size: 16px; font-weight: 700" onClick="{{ goContact }}">Let's talk</button>
+<button type="button" onClick="{{ toggleTheme }}" aria-label="Switch between light and dark mode" style="flex: 0 0 auto; width: 56px; height: 56px; display: inline-flex; align-items: center; justify-content: center; background: var(--tile); border: 1px solid var(--line); border-radius: 999px; color: var(--ink); cursor: pointer"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex: 0 0 auto"><circle cx="10" cy="10" r="7" style="fill: none; stroke: currentColor; stroke-width: 1.6"></circle><path d="M10 3a7 7 0 0 1 0 14z" style="fill: currentColor"></path></svg></button>
+</div>
+</nav>
+</sc-if>
+</header>
+
+<main style="flex: 0 0 auto; width: 100%; max-width: 1440px; margin: 0 auto; padding: 8px clamp(16px, 4.1666%, 60px) 0; display: flex; flex-direction: column">
+
+<section aria-label="Introduction" style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 2 1 560px; min-width: 0; padding: 40px; display: flex; flex-direction: column; background: var(--tile); border-radius: 28px">
+<p style="font-family: Handjet, 'Courier New', monospace; font-size: 22px; font-weight: 500; line-height: 1.2; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted)">Full-stack engineer · Riyadh</p>
+<h1 style="margin-top: 24px; font-family: Handjet, 'Courier New', monospace; font-weight: 700; font-size: clamp(56px, 8.6vw, 124px); line-height: 0.88; letter-spacing: 0.01em; text-transform: uppercase"><span style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px">Omar<span class="lime" lang="ar" dir="rtl" aria-hidden="true" style="padding: 0.1em 0.42em 0.22em; background: #C4F23A; color: #0F1012; border-radius: 0.3em; font-size: 0.42em; font-weight: 600; line-height: 1.1; letter-spacing: 0">عمر المعيوف</span></span><span style="display: block">AlMayouf</span></h1>
+<p style="margin-top: 28px; max-width: 620px; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.5; color: var(--muted); text-wrap: pretty">Associate Software Engineer at Takamol Holding. I build production web apps end to end: React and TypeScript up front, Java and Spring Boot behind.</p>
+<div style="margin-top: auto; padding-top: 32px; display: flex; flex-wrap: wrap; gap: 12px">
+<button type="button" class="cta lime v6link" style="min-height: 52px; padding: 0 28px; display: inline-flex; align-items: center; background: #C4F23A; color: #0F1012; border: 1.5px solid #0F1012; border-radius: 999px; font-weight: 700" onClick="{{ goContact }}">Let's talk</button>
+<button type="button" class="v6link" style="min-height: 52px; padding: 0 24px; display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 999px; font-weight: 600" onClick="{{ goWork }}">See the work<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M8 3v10M4 9l4 4 4-4"></path></svg></button>
+</div>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="flex: 1 1 auto; min-height: 220px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; background: var(--inv-bg); color: var(--inv-ink); border-radius: 28px">
+<p style="display: flex; align-items: center; gap: 10px; font-family: Handjet, 'Courier New', monospace; font-size: 22px; font-weight: 500; line-height: 1.2; letter-spacing: 0.06em; text-transform: uppercase"><span class="pulse" aria-hidden="true" style="width: 12px; height: 12px; background: #C4F23A; border: 2px solid var(--inv-ink); border-radius: 50%"></span>Now</p>
+<div>
+<p style="font-size: clamp(22px, 2vw, 28px); font-weight: 700; line-height: 1.2; letter-spacing: -0.01em">Associate Software Engineer</p>
+<p style="margin-top: 8px; color: var(--inv-muted)">Takamol Holding · since Feb 2026</p>
+<p style="margin-top: 2px; font-size: 14px; color: var(--inv-muted)">Started there as a co-op in Jul 2025</p>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 1 1 150px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 6px; background-color: var(--tile); background-image: radial-gradient(circle, var(--line) 1.2px, transparent 1.4px); background-size: 14px 14px; border-radius: 28px">
+<p style="font-family: Handjet, 'Courier New', monospace; font-size: 20px; font-weight: 500; line-height: 1.1; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted)">Riyadh</p>
+<p dir="ltr" style="font-family: Handjet, 'Courier New', monospace; font-size: clamp(48px, 5vw, 72px); font-weight: 700; line-height: 0.9">{{ time }}</p>
+<p style="font-size: 13px; color: var(--muted)">UTC+3 · Saudi Arabia</p>
+</div>
+<a class="cta lime" href="https://omaralmayouf.com/assets/resume-BmuBRhMJ.pdf" style="flex: 1 1 150px; min-width: 0; min-height: 150px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; background: #C4F23A; color: #0F1012; border: 1.5px solid #0F1012; border-radius: 28px">
+<span style="font-family: Handjet, 'Courier New', monospace; font-size: 20px; font-weight: 500; line-height: 1.1; letter-spacing: 0.06em; text-transform: uppercase">Résumé</span>
+<span style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; font-weight: 700">Download PDF<svg width="26" height="26" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round"><path d="M8 2v8M5 7l3 3 3-3M3 13h10"></path></svg></span>
+</a>
+</div>
+</div>
+</section>
+
+<section id="work" style="margin-top: 80px; display: flex; flex-direction: column; gap: 16px">
+<div style="padding: 0 8px 16px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 32px">
+<h2 style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; font-size: clamp(40px, 4.4vw, 64px); font-weight: 800; line-height: 1; letter-spacing: -0.02em"><span aria-hidden="true" style="font-family: Handjet, 'Courier New', monospace; font-size: 0.5em; font-weight: 600; letter-spacing: 0; color: var(--link)">01</span>Work<span lang="ar" dir="rtl" aria-hidden="true" style="font-family: Handjet, 'Courier New', monospace; font-size: 0.5em; font-weight: 500; letter-spacing: 0; color: var(--muted)">الأعمال</span></h2>
+<p style="max-width: 420px; color: var(--muted); text-wrap: pretty">An open-source library first, then both halves of my graduation project, then everything else.</p>
+</div>
+
+<article style="padding: 32px; display: flex; flex-wrap: wrap; gap: 24px; background: var(--tile); border-radius: 28px">
+<div style="flex: 1.1 1 480px; min-width: 0; display: flex; flex-direction: column">
+<div style="position: relative; aspect-ratio: 16/10; overflow: hidden; background: #C4F23A; border-radius: 20px">
+<img src="/_blob/644dbfd1ce2ea0de26b4300e529db5f4" alt="Blue balls queue behind a small gate on a white track; the gate lets them through one at a time" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover">
+<sc-if value="{{ film }}" hint-placeholder-val="{{ true }}">
+<video src="/_blob/af69a804ae1ac58c808e642d58fd4a87" poster="/_blob/644dbfd1ce2ea0de26b4300e529db5f4" autoplay="autoplay" muted="muted" loop="loop" playsinline="playsinline" preload="auto" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover"></video>
+</sc-if>
+</div>
+<p style="margin-top: 24px; font-family: Handjet, 'Courier New', monospace; font-size: 20px; font-weight: 500; line-height: 1.1; letter-spacing: 0.06em; text-transform: uppercase; color: var(--link)">Open source · Java library</p>
+<h3 style="margin-top: 10px; font-size: clamp(28px, 2.8vw, 40px); font-weight: 800; line-height: 1.12; letter-spacing: -0.02em">Spring Redis Rate Limiter</h3>
+<p style="margin-top: 12px; max-width: 600px; font-size: 17px; line-height: 1.6; color: var(--muted); text-wrap: pretty">An annotation-based rate limiter for Spring Boot, backed by Redis. Put <code style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 15px; color: var(--ink)">@RateLimit</code> on a method and it enforces per-user, per-email, per-IP or global limits across every instance.</p>
+<div style="margin-top: auto; padding-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 12px">
+<a href="https://github.com/OmarAlMayouf/spring-redis-ratelimiter" style="min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; font-weight: 600">Code on GitHub<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M5 11 11 5M6 5h5v5"></path></svg></a>
+</div>
+</div>
+<div style="flex: 1 1 440px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 16px; background: #111114; color: #F3F3EE; border-radius: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px">
+<p style="font-family: Handjet, 'Courier New', monospace; font-size: 22px; font-weight: 600; line-height: 1.1; letter-spacing: 0.06em; text-transform: uppercase; color: #C4F23A">Live demo</p>
+<p style="font-size: 13px; color: #A6A7AD">Simulated in your browser</p>
+</div>
+<sc-if value="{{ guard }}" hint-placeholder-val="{{ true }}">
+<div class="v3stage" dir="ltr" style="position: relative; flex: 0 0 auto; height: 204px; overflow: hidden; background: #1B1B20; border-radius: 12px">
+<p aria-hidden="true" style="position: absolute; top: 10px; left: 14px; right: 14px; text-align: center; font-size: 13px; line-height: 20px; color: #F3F3EE">{{ sayEn }}</p>
+<span aria-hidden="true" style="position: absolute; left: 14px; right: 14px; bottom: 20px; height: 12px; background: #F3F3EE; border-radius: 999px"></span>
+<span aria-hidden="true" style="position: absolute; left: 22px; bottom: 30px; width: 18px; height: 18px; background: #7466FF; border-radius: 50%"></span>
+<span aria-hidden="true" style="position: absolute; left: 42px; bottom: 30px; width: 18px; height: 18px; background: #7466FF; border-radius: 50%"></span>
+<span aria-hidden="true" style="position: absolute; left: 62px; bottom: 30px; width: 18px; height: 18px; background: #7466FF; border-radius: 50%"></span>
+<span aria-hidden="true" style="position: absolute; left: 82px; bottom: 30px; width: 18px; height: 18px; background: #7466FF; border-radius: 50%; animation: {{ ballAnim }} 900ms ease-in-out both"></span>
+<sc-for list="{{ passed }}" as="ball" hint-placeholder-count="0">
+<span aria-hidden="true" style="position: absolute; right: {{ ball.right }}; bottom: 30px; width: 18px; height: 18px; background: #7466FF; border-radius: 50%"></span>
+</sc-for>
+<button class="v3guard" type="button" ref="{{ guardRef }}" onClick="{{ poke }}" aria-label="The gatekeeper. Press to hear what it does." data-pose="idle" style="position: absolute; left: calc(55% - 38px); bottom: 31px; width: 93px; height: 108px; padding: 0; background: transparent; border: 0; cursor: pointer">
+<span class="v5shadow"></span>
+<span class="v5body">
+<span class="v5breath">
+<img class="v5g v5g-idle" src="/_blob/3c9d45e386872728b1683cdd6069a1cb" alt="" draggable="false">
+<img class="v5g v5g-blink" src="/_blob/717143c62a9a35e96912d12cf8b2c061" alt="" draggable="false">
+<img class="v5g v5g-crouch" src="/_blob/0d4d1c0722f8496702a43fd8e7845a1d" alt="" draggable="false">
+<img class="v5g v5g-jump" src="/_blob/69189fab4abf8769a5e56697201ef1f3" alt="" draggable="false">
+<img class="v5g v5g-stop" src="/_blob/f581347728abb584c79bddfaac7b2279" alt="" draggable="false">
+<img class="v5g v5g-laugh" src="/_blob/3fbc2a4fc92a90bb4aa7bd254d060caa" alt="" draggable="false">
+</span>
+</span>
+</button>
+</div>
+</sc-if>
+<pre dir="ltr" style="margin: 0; padding: 14px 16px; overflow-x: auto; background: #1B1B20; border-radius: 12px; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 13px; line-height: 1.7; text-align: left; color: #F3F3EE"><code><span style="color: #C4F23A">@RateLimit</span>(limit = 3, duration = 10, key = <span style="color: #A69EFF">"#phone"</span>)
+<span style="color: #C4F23A">@PostMapping</span>(<span style="color: #A69EFF">"/send-otp"</span>)
+public String sendOtp(<span style="color: #C4F23A">@RequestParam</span> String phone) { ... }</code></pre>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px">
+<button class="cta lime" type="button" onClick="{{ send }}" style="min-height: 52px; padding: 0 24px; background: #C4F23A; color: #0F1012; border: 0; border-radius: 999px; font-weight: 700; cursor: pointer">Send request</button>
+<div aria-hidden="true" style="display: flex; gap: 6px">
+<sc-for list="{{ slots }}" as="slot" hint-placeholder-count="3">
+<span style="width: 18px; height: 18px; border-radius: 4px; background: {{ slot.bg }}"></span>
+</sc-for>
+</div>
+<p role="status" style="font-size: 14px; color: #A6A7AD">{{ statusEn }}</p>
+</div>
+<div dir="ltr" style="flex: 1 1 auto; min-height: 132px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: flex-end; background: #1B1B20; border-radius: 12px; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12.5px; line-height: 1.8; text-align: left">
+<sc-if value="{{ logEmpty }}" hint-placeholder-val="{{ true }}">
+<p style="color: #8D8E95">// three requests per ten seconds: press it a fourth time</p>
+</sc-if>
+<sc-for list="{{ log }}" as="row" hint-placeholder-count="0">
+<p style="color: {{ row.color }}">{{ row.line }}</p>
+</sc-for>
+</div>
+</div>
+</article>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px">
+<article style="min-width: 0; padding: 20px 20px 28px; background: var(--tile); border-radius: 28px">
+<div style="position: relative; aspect-ratio: 5/4; overflow: hidden; background: #3B2DEB; border-radius: 20px">
+<img src="/_blob/6db4e17117af9b659fde13efbacdbdfa" alt="A phone showing a map with three location pins, next to a medicine bottle and capsules" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover">
+<sc-if value="{{ film }}" hint-placeholder-val="{{ true }}">
+<video src="/_blob/3f2461a05ddb4c8b02ebecaf9712967d" poster="/_blob/6db4e17117af9b659fde13efbacdbdfa" autoplay="autoplay" muted="muted" loop="loop" playsinline="playsinline" preload="auto" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover"></video>
+</sc-if>
+</div>
+<div style="padding: 0 8px">
+<p style="margin-top: 24px; font-family: Handjet, 'Courier New', monospace; font-size: 20px; font-weight: 500; line-height: 1.1; letter-spacing: 0.06em; text-transform: uppercase; color: var(--link)">Graduation project · Mobile app</p>
+<h3 style="margin-top: 10px; font-size: clamp(24px, 2.2vw, 30px); font-weight: 800; line-height: 1.2; letter-spacing: -0.02em">Pharmaseek</h3>
+<p style="margin-top: 10px; max-width: 540px; line-height: 1.6; color: var(--muted); text-wrap: pretty">One app over many pharmacy databases: search a medicine, compare prices, find the nearest pharmacy in Riyadh that has it, and set reminders.</p>
+<p style="margin-top: 14px; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12.5px; line-height: 1.6; color: var(--muted)">React Native · JavaScript · Tailwind CSS · Appwrite</p>
+<p style="margin-top: 14px"><a href="https://github.com/OmarAlMayouf/Pharmaseek" style="min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; font-weight: 600">Code on GitHub<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M5 11 11 5M6 5h5v5"></path></svg></a></p>
+</div>
+</article>
+<article style="min-width: 0; padding: 20px 20px 28px; background: var(--tile); border-radius: 28px">
+<div style="position: relative; aspect-ratio: 5/4; overflow: hidden; background: #FF5C39; border-radius: 20px">
+<img src="/_blob/7230a85dd682e7323e47e8c6f66271d4" alt="A laptop showing a dashboard with a bar chart, next to a shelf of medicine boxes" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover">
+<sc-if value="{{ film }}" hint-placeholder-val="{{ true }}">
+<video src="/_blob/214af1ab173c574dfab8fbf16ca91be4" poster="/_blob/7230a85dd682e7323e47e8c6f66271d4" autoplay="autoplay" muted="muted" loop="loop" playsinline="playsinline" preload="auto" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover"></video>
+</sc-if>
+</div>
+<div style="padding: 0 8px">
+<p style="margin-top: 24px; font-family: Handjet, 'Courier New', monospace; font-size: 20px; font-weight: 500; line-height: 1.1; letter-spacing: 0.06em; text-transform: uppercase; color: var(--link)">Graduation project · Web admin</p>
+<h3 style="margin-top: 10px; font-size: clamp(24px, 2.2vw, 30px); font-weight: 800; line-height: 1.2; letter-spacing: -0.02em">Pharmaseek Admin Portal</h3>
+<p style="margin-top: 10px; max-width: 540px; line-height: 1.6; color: var(--muted); text-wrap: pretty">The admin side: manage inventory per branch, manage the branches themselves, read dashboard analytics and answer user inquiries.</p>
+<p style="margin-top: 14px; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12.5px; line-height: 1.6; color: var(--muted)">React · TypeScript · Tailwind CSS · Appwrite</p>
+<p style="margin-top: 14px"><a href="https://github.com/OmarAlMayouf/Pharmaseek-Admin-Portal" style="min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; font-weight: 600">Code on GitHub<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M5 11 11 5M6 5h5v5"></path></svg></a></p>
+</div>
+</article>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 16px">
+<article style="min-width: 0; padding: 12px 12px 16px; display: flex; flex-direction: column; background: var(--tile); border-radius: 28px">
+<img src="/_blob/04b93e0affd50e705541a929d4b1a25c" alt="A kanban board with coloured cards, one card mid-move" style="width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 18px">
+<div style="flex: 1 1 auto; padding: 0 8px; display: flex; flex-direction: column">
+<h3 style="margin-top: 16px; font-size: 18px; font-weight: 700; line-height: 1.3">Dev Daily Tasks</h3>
+<p style="margin-top: 6px; font-size: 14px; line-height: 1.55; color: var(--muted)">A kanban board for developers, with priorities, filters and dark mode.</p>
+<div style="margin-top: auto; padding-top: 8px; display: flex; gap: 18px; font-size: 14px; font-weight: 600">
+<a href="https://github.com/OmarAlMayouf/dev-daily-tasks" style="min-height: 44px; display: inline-flex; align-items: center; gap: 6px">Code<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M5 11 11 5M6 5h5v5"></path></svg></a>
+<a href="https://omaralmayouf.github.io/dev-daily-tasks" style="min-height: 44px; display: inline-flex; align-items: center; gap: 6px">Live<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M5 11 11 5M6 5h5v5"></path></svg></a>
+</div>
+</div>
+</article>
+<article style="min-width: 0; padding: 12px 12px 16px; display: flex; flex-direction: column; background: var(--tile); border-radius: 28px">
+<img src="/_blob/3b2eadc1d192dd25833bbcf25c743033" alt="A film clapperboard, five stars and a box of popcorn" style="width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 18px">
+<div style="flex: 1 1 auto; padding: 0 8px; display: flex; flex-direction: column">
+<h3 style="margin-top: 16px; font-size: 18px; font-weight: 700; line-height: 1.3">Movie &amp; TV Show Ratings</h3>
+<p style="margin-top: 6px; font-size: 14px; line-height: 1.55; color: var(--muted)">Browse, rate and explore films and shows in a React app on Firebase.</p>
+<div style="margin-top: auto; padding-top: 8px; display: flex; gap: 18px; font-size: 14px; font-weight: 600">
+<a href="https://github.com/OmarAlMayouf/Movie_Ratings" style="min-height: 44px; display: inline-flex; align-items: center; gap: 6px">Code<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M5 11 11 5M6 5h5v5"></path></svg></a>
+<a href="https://omaralmayouf.github.io/Movie_Ratings/" style="min-height: 44px; display: inline-flex; align-items: center; gap: 6px">Live<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M5 11 11 5M6 5h5v5"></path></svg></a>
+</div>
+</div>
+</article>
+<article style="min-width: 0; padding: 12px 12px 16px; display: flex; flex-direction: column; background: var(--tile); border-radius: 28px">
+<img src="/_blob/ca01b96e9f57fdec2aa58db7046f43ad" alt="A toy car with a price tag and a car key" style="width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 18px">
+<div style="flex: 1 1 auto; padding: 0 8px; display: flex; flex-direction: column">
+<h3 style="margin-top: 16px; font-size: 18px; font-weight: 700; line-height: 1.3">Car Sales App</h3>
+<p style="margin-top: 6px; font-size: 14px; line-height: 1.55; color: var(--muted)">A C2C mobile app for buying and selling cars: listings, browsing and direct messages.</p>
+<div style="margin-top: auto; padding-top: 8px; display: flex; gap: 18px; font-size: 14px; font-weight: 600">
+<a href="https://github.com/OmarAlMayouf/CarSalesApp" style="min-height: 44px; display: inline-flex; align-items: center; gap: 6px">Code<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M5 11 11 5M6 5h5v5"></path></svg></a>
+</div>
+</div>
+</article>
+<article style="min-width: 0; padding: 12px 12px 16px; display: flex; flex-direction: column; background: var(--tile); border-radius: 28px">
+<img src="/_blob/acd02d2b2e5f29c7308feb91d2977c10" alt="A stack of notes, a chat bubble and a notification bell" style="width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 18px">
+<div style="flex: 1 1 auto; padding: 0 8px; display: flex; flex-direction: column">
+<h3 style="margin-top: 16px; font-size: 18px; font-weight: 700; line-height: 1.3">Note Sharing App</h3>
+<p style="margin-top: 6px; font-size: 14px; line-height: 1.55; color: var(--muted)">Group notes on mobile, with real-time push notifications for anything new.</p>
+<div style="margin-top: auto; padding-top: 8px; display: flex; gap: 18px; font-size: 14px; font-weight: 600">
+<a href="https://github.com/OmarAlMayouf/NoteSharingApp" style="min-height: 44px; display: inline-flex; align-items: center; gap: 6px">Code<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M5 11 11 5M6 5h5v5"></path></svg></a>
+</div>
+</div>
+</article>
+<article style="min-width: 0; padding: 12px 12px 16px; display: flex; flex-direction: column; background: var(--tile); border-radius: 28px">
+<img src="/_blob/87dbe95a4ef4b3b85a29234641a14ca4" alt="A shelf of medicine boxes with one empty slot and a clipboard" style="width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 18px">
+<div style="flex: 1 1 auto; padding: 0 8px; display: flex; flex-direction: column">
+<h3 style="margin-top: 16px; font-size: 18px; font-weight: 700; line-height: 1.3">Pharmacy Inventory System</h3>
+<p style="margin-top: 6px; font-size: 14px; line-height: 1.55; color: var(--muted)">Tracks pharmacy stock levels and expiry dates, on a Django back end.</p>
+<div style="margin-top: auto; padding-top: 8px; display: flex; gap: 18px; font-size: 14px; font-weight: 600">
+<a href="https://github.com/OmarAlMayouf/IS424-Project" style="min-height: 44px; display: inline-flex; align-items: center; gap: 6px">Code<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M5 11 11 5M6 5h5v5"></path></svg></a>
+</div>
+</div>
+</article>
+</div>
+<p style="padding: 0 8px"><a href="https://github.com/OmarAlMayouf" style="min-height: 44px; display: inline-flex; align-items: center; gap: 8px; font-weight: 600">All repositories on GitHub<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M5 11 11 5M6 5h5v5"></path></svg></a></p>
+</section>
+
+<section id="experience" style="margin-top: 80px; display: flex; flex-direction: column; gap: 16px">
+<div style="padding: 0 8px 16px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 32px">
+<h2 style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; font-size: clamp(40px, 4.4vw, 64px); font-weight: 800; line-height: 1; letter-spacing: -0.02em"><span aria-hidden="true" style="font-family: Handjet, 'Courier New', monospace; font-size: 0.5em; font-weight: 600; letter-spacing: 0; color: var(--link)">02</span>Experience<span lang="ar" dir="rtl" aria-hidden="true" style="font-family: Handjet, 'Courier New', monospace; font-size: 0.5em; font-weight: 500; letter-spacing: 0; color: var(--muted)">الخبرة</span></h2>
+<p style="max-width: 420px; color: var(--muted); text-wrap: pretty">At Takamol Holding in Riyadh since July 2025: first as a co-op, then full time.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 1.5 1 560px; min-width: 0; padding: 32px; background: var(--tile); border-radius: 28px">
+<article>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px">
+<h3 style="font-size: 24px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em">Associate Software Engineer</h3>
+<p style="font-family: Handjet, 'Courier New', monospace; font-size: 20px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted)">Feb 2026 to now</p>
+</div>
+<p style="margin-top: 4px; font-size: 15px; font-weight: 500; color: var(--link)">Takamol Holding · Full time</p>
+<p style="margin-top: 12px; max-width: 640px; font-size: 16.5px; line-height: 1.6; text-wrap: pretty">Full-time engineer on production systems, contributing to ongoing feature development.</p>
+</article>
+<article style="margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--line)">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px">
+<h3 style="font-size: 24px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em">Co-op</h3>
+<p style="font-family: Handjet, 'Courier New', monospace; font-size: 20px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted)">Jul 2025 to Feb 2026</p>
+</div>
+<p style="margin-top: 4px; font-size: 15px; font-weight: 500; color: var(--link)">Takamol Holding · 7 months</p>
+<ul style="margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 12px 32px; font-size: 15px; line-height: 1.55; color: var(--muted)">
+<li style="display: flex; align-items: flex-start; gap: 12px"><span aria-hidden="true" style="flex: 0 0 auto; margin-top: 8px; width: 7px; height: 7px; background: var(--link)"></span><span>Developed and enhanced production features across multiple environments, using GitLab</span></li>
+<li style="display: flex; align-items: flex-start; gap: 12px"><span aria-hidden="true" style="flex: 0 0 auto; margin-top: 8px; width: 7px; height: 7px; background: var(--link)"></span><span>Built full-stack solutions with React, Spring Boot, REST APIs and SQL</span></li>
+<li style="display: flex; align-items: flex-start; gap: 12px"><span aria-hidden="true" style="flex: 0 0 auto; margin-top: 8px; width: 7px; height: 7px; background: var(--link)"></span><span>Followed clean-code principles and a Git branching strategy, and took part in code reviews</span></li>
+<li style="display: flex; align-items: flex-start; gap: 12px"><span aria-hidden="true" style="flex: 0 0 auto; margin-top: 8px; width: 7px; height: 7px; background: var(--link)"></span><span>Reviewed and validated database changes in Bytebase before backend integration</span></li>
+<li style="display: flex; align-items: flex-start; gap: 12px"><span aria-hidden="true" style="flex: 0 0 auto; margin-top: 8px; width: 7px; height: 7px; background: var(--link)"></span><span>Worked in an Agile/Kanban team on Jira, with daily stand-ups</span></li>
+<li style="display: flex; align-items: flex-start; gap: 12px"><span aria-hidden="true" style="flex: 0 0 auto; margin-top: 8px; width: 7px; height: 7px; background: var(--link)"></span><span>Wrote technical documentation and Confluence pages for workflows and system features</span></li>
+<li style="display: flex; align-items: flex-start; gap: 12px"><span aria-hidden="true" style="flex: 0 0 auto; margin-top: 8px; width: 7px; height: 7px; background: var(--link)"></span><span>Completed internal backend training: Redis caching, Liquibase, JWT security, Mockito testing and CI/CD basics</span></li>
+</ul>
+</article>
+</div>
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="flex: 1 1 auto; padding: 32px; background: var(--tile); border-radius: 28px">
+<h3 style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 24px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em">Stack<span lang="ar" dir="rtl" aria-hidden="true" style="font-family: Handjet, 'Courier New', monospace; font-size: 22px; font-weight: 500; letter-spacing: 0; color: var(--muted)">التقنيات</span></h3>
+<p style="margin-top: 20px; font-size: 13px; font-weight: 600; color: var(--muted)">Frontend</p>
+<ul style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; line-height: 20px">
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">React</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">TypeScript</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">Redux</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">React Query</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">Tailwind CSS</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">HTML/CSS</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">Jest</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">Figma</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">Responsive design</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">Performance optimization</li>
+</ul>
+<p style="margin-top: 20px; font-size: 13px; font-weight: 600; color: var(--muted)">Backend</p>
+<ul style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; line-height: 20px">
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">Java</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">Spring Boot</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">REST APIs</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">JWT</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">Redis</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">JUnit</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">Mockito</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">Swagger/OpenAPI</li>
+</ul>
+<p style="margin-top: 20px; font-size: 13px; font-weight: 600; color: var(--muted)">Data and tooling</p>
+<ul style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; line-height: 20px">
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">PostgreSQL</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">SQLite</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">Git</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">GitLab</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">Docker</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">CI/CD</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">Jira</li>
+</ul>
+</div>
+<div style="padding: 24px 28px; background: var(--inv-bg); color: var(--inv-ink); border-radius: 28px">
+<p style="font-family: Handjet, 'Courier New', monospace; font-size: 20px; font-weight: 500; line-height: 1.1; letter-spacing: 0.06em; text-transform: uppercase; color: var(--inv-muted)">Education</p>
+<p style="margin-top: 8px; font-size: 20px; font-weight: 600; line-height: 1.3">Information Systems, King Saud University</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="about" style="margin-top: 80px; display: flex; flex-direction: column; gap: 16px">
+<div style="padding: 0 8px 16px">
+<h2 style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; font-size: clamp(40px, 4.4vw, 64px); font-weight: 800; line-height: 1; letter-spacing: -0.02em"><span aria-hidden="true" style="font-family: Handjet, 'Courier New', monospace; font-size: 0.5em; font-weight: 600; letter-spacing: 0; color: var(--link)">03</span>About<span lang="ar" dir="rtl" aria-hidden="true" style="font-family: Handjet, 'Courier New', monospace; font-size: 0.5em; font-weight: 500; letter-spacing: 0; color: var(--muted)">نبذة</span></h2>
+</div>
+<div style="padding: 32px; display: flex; flex-wrap: wrap; gap: 32px 40px; background: var(--tile); border-radius: 28px">
+<div class="portrait" style="position: relative; overflow: hidden; background: #3B2DEB; border-radius: 20px">
+<img src="/_blob/19671652130174be94cb216b62bbd45a" alt="Portrait of Omar AlMayouf" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-position: 50% 100%">
+</div>
+<div style="flex: 2 1 320px; min-width: 0">
+<h3 style="max-width: 640px; font-size: clamp(26px, 2.6vw, 36px); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance">An Information Systems graduate building production software in Riyadh.</h3>
+<p style="margin-top: 20px; max-width: 640px; font-size: 16.5px; line-height: 1.65; color: var(--muted); text-wrap: pretty">I studied Information Systems at King Saud University and now work as an Associate Software Engineer at Takamol Holding. I care about user-centric, scalable applications with clean architecture and strong performance.</p>
+<p style="margin-top: 14px; max-width: 640px; font-size: 16.5px; line-height: 1.65; color: var(--muted); text-wrap: pretty">Day to day that means React, Spring Boot, REST APIs and database-driven systems. I enjoy turning complex requirements into software that is intuitive, reliable and ready for production.</p>
+<div style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px 12px">
+<a href="https://www.linkedin.com/in/omaralmayouf" style="min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; font-weight: 600">LinkedIn<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M5 11 11 5M6 5h5v5"></path></svg></a>
+<a href="https://github.com/OmarAlMayouf" style="min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; font-weight: 600">GitHub<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M5 11 11 5M6 5h5v5"></path></svg></a>
+</div>
+</div>
+<dl style="flex: 1 1 240px; min-width: 0; align-self: flex-start">
+<div style="padding: 14px 0; border-top: 1px solid var(--line)">
+<dt style="font-size: 13px; font-weight: 600; color: var(--muted)">Based in</dt>
+<dd style="margin-top: 2px; font-weight: 500">Riyadh, Saudi Arabia</dd>
+</div>
+<div style="padding: 14px 0; border-top: 1px solid var(--line)">
+<dt style="font-size: 13px; font-weight: 600; color: var(--muted)">Role</dt>
+<dd style="margin-top: 2px; font-weight: 500">Associate Software Engineer, Takamol Holding</dd>
+</div>
+<div style="padding: 14px 0; border-top: 1px solid var(--line)">
+<dt style="font-size: 13px; font-weight: 600; color: var(--muted)">Focus</dt>
+<dd style="margin-top: 2px; font-weight: 500">Full-stack web: React and Spring Boot</dd>
+</div>
+<div style="padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)">
+<dt style="font-size: 13px; font-weight: 600; color: var(--muted)">Open source</dt>
+<dd style="margin-top: 2px; font-weight: 500">spring-redis-ratelimiter v1.0.2</dd>
+</div>
+</dl>
+</div>
+</section>
+
+<section class="lime" id="contact" style="--link: #3B2DEB; margin-top: 16px; padding: 40px; display: flex; flex-wrap: wrap; gap: 32px 56px; background: #C4F23A; color: #0F1012; border-radius: 28px">
+<div style="flex: 1.2 1 440px; min-width: 0; display: flex; flex-direction: column">
+<p style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-family: Handjet, 'Courier New', monospace; font-size: 24px; font-weight: 600; line-height: 1.1; letter-spacing: 0.06em; text-transform: uppercase">04 · Contact<span lang="ar" dir="rtl" aria-hidden="true" style="letter-spacing: 0">تواصل</span></p>
+<h2 style="margin-top: 20px; max-width: 640px; font-size: clamp(36px, 4.6vw, 68px); font-weight: 800; line-height: 1.02; letter-spacing: -0.03em; text-wrap: balance">Got a role, a project or a question? Let's talk.</h2>
+<p style="margin-top: auto; padding-top: 28px"><a href="mailto:omaralmayouf@gmail.com" style="min-height: 44px; display: inline-flex; align-items: center; font-size: clamp(20px, 2vw, 28px); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px">omaralmayouf@gmail.com</a></p>
+<div style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 0 28px; font-weight: 600">
+<a href="https://github.com/OmarAlMayouf" style="min-height: 44px; display: inline-flex; align-items: center; gap: 8px">GitHub<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M5 11 11 5M6 5h5v5"></path></svg></a>
+<a href="https://www.linkedin.com/in/omaralmayouf" style="min-height: 44px; display: inline-flex; align-items: center; gap: 8px">LinkedIn<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M5 11 11 5M6 5h5v5"></path></svg></a>
+<a href="https://omaralmayouf.com/assets/resume-BmuBRhMJ.pdf" style="min-height: 44px; display: inline-flex; align-items: center; gap: 8px">Résumé<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M8 2v8M5 7l3 3 3-3M3 13h10"></path></svg></a>
+</div>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; max-width: 520px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="en-name" style="font-size: 13px; line-height: 20px; font-weight: 600">Your name</label>
+<input id="en-name" type="text" style="height: 48px; padding: 0 14px; background: #FFFFFF; border: 1.5px solid #0F1012; border-radius: 12px; color: #0F1012; font-family: inherit; font-size: 16px">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="en-email" style="font-size: 13px; line-height: 20px; font-weight: 600">Your email</label>
+<input id="en-email" type="email" style="height: 48px; padding: 0 14px; background: #FFFFFF; border: 1.5px solid #0F1012; border-radius: 12px; color: #0F1012; font-family: inherit; font-size: 16px">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="en-message" style="font-size: 13px; line-height: 20px; font-weight: 600">Message</label>
+<textarea id="en-message" style="height: 112px; padding: 12px 14px; resize: vertical; background: #FFFFFF; border: 1.5px solid #0F1012; border-radius: 12px; color: #0F1012; font-family: inherit; font-size: 16px; line-height: 1.5"></textarea>
+</div>
+<button type="button" style="margin-top: 4px; min-height: 52px; background: #0F1012; color: #F3F3EE; border: 0; border-radius: 999px; font-weight: 700; cursor: pointer">Send message</button>
+</div>
+</section>
+
+</main>
+
+<footer style="width: 100%; max-width: 1440px; margin: 0 auto; padding: 24px clamp(24px, 4.7%, 68px) 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; font-size: 13px; color: var(--muted)">
+<p>© 2026 Omar AlMayouf</p>
+<button type="button" class="v6link" style="min-height: 44px; display: inline-flex; align-items: center; gap: 8px; font-weight: 600" onClick="{{ goTop }}">Back to top<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M8 13V3M4 7l4-4 4 4"></path></svg></button>
+</footer>
+
+</div>
+</sc-if>
+
+<sc-if value="{{ isAr }}" hint-placeholder-val="{{ false }}">
+<div dir="rtl" lang="ar" style="flex: 1 0 auto; display: flex; flex-direction: column; line-height: 1.7">
+
+<header class="v6head" style="width: 100%; max-width: 1440px; margin: 0 auto; min-height: 88px; padding: 18px clamp(16px, 4.1666%, 60px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px">
+<button type="button" class="v6logo v6link" aria-label="عمر المعيوف، الصفحة الرئيسية" style="min-height: 44px; display: inline-flex; align-items: center; gap: 10px; font-family: Handjet, 'Courier New', monospace; font-size: 32px; font-weight: 600; line-height: 1" onClick="{{ goTop }}"><span>عمر</span><span aria-hidden="true" style="width: 9px; height: 9px; background: var(--link)"></span><span lang="en" dir="ltr" aria-hidden="true" style="letter-spacing: 0.03em">OMAR</span></button>
+<nav class="hide-md" aria-label="التنقل الرئيسي" style="display: flex; align-items: center; gap: 0 32px; font-size: 16px; font-weight: 500; color: var(--muted)">
+<button type="button" class="v6link" style="min-height: 44px; display: inline-flex; align-items: center" onClick="{{ goWork }}">الأعمال</button>
+<button type="button" class="v6link" style="min-height: 44px; display: inline-flex; align-items: center" onClick="{{ goExperience }}">الخبرة</button>
+<button type="button" class="v6link" style="min-height: 44px; display: inline-flex; align-items: center" onClick="{{ goAbout }}">نبذة</button>
+<button type="button" class="v6link" style="min-height: 44px; display: inline-flex; align-items: center" onClick="{{ goContact }}">تواصل</button>
+</nav>
+<div style="display: flex; align-items: center; gap: 10px">
+<div role="group" aria-label="اللغة" style="display: inline-flex; padding: 3px; background: var(--tile); border: 1px solid var(--line); border-radius: 999px">
+<button type="button" onClick="{{ toAr }}" aria-pressed="true" aria-label="العربية" style="min-width: 48px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 17px; font-weight: 700; cursor: pointer">ع</button>
+<button type="button" onClick="{{ toEn }}" aria-pressed="false" aria-label="English" style="min-width: 48px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font-size: 14px; font-weight: 700; cursor: pointer">EN</button>
+</div>
+<button type="button" class="hide-sm" onClick="{{ toggleTheme }}" aria-label="التبديل بين الوضع الفاتح والداكن" style="width: 50px; height: 50px; display: inline-flex; align-items: center; justify-content: center; background: var(--tile); border: 1px solid var(--line); border-radius: 999px; color: var(--ink); cursor: pointer"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex: 0 0 auto"><circle cx="10" cy="10" r="7" style="fill: none; stroke: currentColor; stroke-width: 1.6"></circle><path d="M10 3a7 7 0 0 1 0 14z" style="fill: currentColor"></path></svg></button>
+<button type="button" class="cta hide-sm lime v6link" style="min-height: 50px; padding: 0 22px; display: inline-flex; align-items: center; background: #C4F23A; color: #0F1012; border: 1.5px solid #0F1012; border-radius: 999px; font-size: 16px; font-weight: 700" onClick="{{ goContact }}">لنتحدث</button>
+<button type="button" class="show-md" onClick="{{ toggleMenu }}" aria-expanded="{{ menuExpanded }}" aria-controls="v6menu" aria-label="القائمة" style="width: 50px; height: 50px; align-items: center; justify-content: center; background: {{ burgerBg }}; border: 1px solid var(--line); border-radius: 999px; color: {{ burgerFg }}; cursor: pointer">
+<sc-if value="{{ menuClosed }}" hint-placeholder-val="{{ true }}">
+<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round"><path d="M3 6h14M3 10h14M3 14h14"></path></svg>
+</sc-if>
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round"><path d="M5 5l10 10M15 5 5 15"></path></svg>
+</sc-if>
+</button>
+</div>
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+<nav id="v6menu" class="v6menu" aria-label="الأقسام" style="flex: 1 1 100%; flex-direction: column; gap: 8px; padding: 6px 0 4px">
+<button type="button" class="v6row" style="animation-delay: 0ms" onClick="{{ goWork }}"><span class="v6num" aria-hidden="true">01</span><span>الأعمال</span><svg class="v6go" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></button>
+<button type="button" class="v6row" style="animation-delay: 45ms" onClick="{{ goExperience }}"><span class="v6num" aria-hidden="true">02</span><span>الخبرة</span><svg class="v6go" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></button>
+<button type="button" class="v6row" style="animation-delay: 90ms" onClick="{{ goAbout }}"><span class="v6num" aria-hidden="true">03</span><span>نبذة</span><svg class="v6go" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></button>
+<button type="button" class="v6row" style="animation-delay: 135ms" onClick="{{ goContact }}"><span class="v6num" aria-hidden="true">04</span><span>تواصل</span><svg class="v6go" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></button>
+<div class="show-sm v6ctl">
+<button type="button" class="cta lime v6link" style="flex: 1 1 auto; min-height: 56px; padding: 0 22px; display: inline-flex; align-items: center; justify-content: center; background: #C4F23A; color: #0F1012; border: 1.5px solid #0F1012; border-radius: 999px; font-size: 17px; font-weight: 700" onClick="{{ goContact }}">لنتحدث</button>
+<button type="button" onClick="{{ toggleTheme }}" aria-label="التبديل بين الوضع الفاتح والداكن" style="flex: 0 0 auto; width: 56px; height: 56px; display: inline-flex; align-items: center; justify-content: center; background: var(--tile); border: 1px solid var(--line); border-radius: 999px; color: var(--ink); cursor: pointer"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex: 0 0 auto"><circle cx="10" cy="10" r="7" style="fill: none; stroke: currentColor; stroke-width: 1.6"></circle><path d="M10 3a7 7 0 0 1 0 14z" style="fill: currentColor"></path></svg></button>
+</div>
+</nav>
+</sc-if>
+</header>
+
+<main style="flex: 0 0 auto; width: 100%; max-width: 1440px; margin: 0 auto; padding: 8px clamp(16px, 4.1666%, 60px) 0; display: flex; flex-direction: column">
+
+<section aria-label="تعريف" style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 2 1 560px; min-width: 0; padding: 40px; display: flex; flex-direction: column; background: var(--tile); border-radius: 28px">
+<p style="font-family: Handjet, 'Courier New', monospace; font-size: 24px; font-weight: 500; line-height: 1.3; color: var(--muted)">مهندس برمجيات · واجهات أمامية وخلفية · الرياض</p>
+<h1 style="margin-top: 20px; font-family: Handjet, 'Courier New', monospace; font-weight: 700; font-size: clamp(56px, 8.6vw, 124px); line-height: 1"><span style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px">عمر<span class="lime" lang="en" dir="ltr" aria-hidden="true" style="padding: 0.16em 0.5em 0.2em; background: #C4F23A; color: #0F1012; border-radius: 0.36em; font-size: 0.34em; font-weight: 600; line-height: 1.1; letter-spacing: 0.03em">OMAR ALMAYOUF</span></span><span style="display: block">المعيوف</span></h1>
+<p style="margin-top: 24px; max-width: 620px; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.75; color: var(--muted); text-wrap: pretty">مساعد مهندس البرمجيات في تكامل القابضة. أبني تطبيقات ويب إنتاجية من أولها إلى آخرها: React و TypeScript في الواجهة، و Java و Spring Boot في الخلفية.</p>
+<div style="margin-top: auto; padding-top: 32px; display: flex; flex-wrap: wrap; gap: 12px">
+<button type="button" class="cta lime v6link" style="min-height: 52px; padding: 0 28px; display: inline-flex; align-items: center; background: #C4F23A; color: #0F1012; border: 1.5px solid #0F1012; border-radius: 999px; font-weight: 700" onClick="{{ goContact }}">لنتحدث</button>
+<button type="button" class="v6link" style="min-height: 52px; padding: 0 24px; display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 999px; font-weight: 600" onClick="{{ goWork }}">شاهد الأعمال<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M8 3v10M4 9l4 4 4-4"></path></svg></button>
+</div>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="flex: 1 1 auto; min-height: 220px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; background: var(--inv-bg); color: var(--inv-ink); border-radius: 28px">
+<p style="display: flex; align-items: center; gap: 10px; font-family: Handjet, 'Courier New', monospace; font-size: 24px; font-weight: 500; line-height: 1.2"><span class="pulse" aria-hidden="true" style="width: 12px; height: 12px; background: #C4F23A; border: 2px solid var(--inv-ink); border-radius: 50%"></span>الآن</p>
+<div>
+<p style="font-size: clamp(22px, 2vw, 28px); font-weight: 700; line-height: 1.35">مساعد مهندس البرمجيات</p>
+<p style="margin-top: 6px; color: var(--inv-muted)">تكامل القابضة · منذ فبراير 2026</p>
+<p style="margin-top: 2px; font-size: 14px; color: var(--inv-muted)">بدأت فيها متدربًا تعاونيًّا في يوليو 2025</p>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 1 1 150px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 6px; background-color: var(--tile); background-image: radial-gradient(circle, var(--line) 1.2px, transparent 1.4px); background-size: 14px 14px; border-radius: 28px">
+<p style="font-family: Handjet, 'Courier New', monospace; font-size: 22px; font-weight: 500; line-height: 1.2; color: var(--muted)">الرياض</p>
+<p dir="ltr" style="font-family: Handjet, 'Courier New', monospace; font-size: clamp(48px, 5vw, 72px); font-weight: 700; line-height: 0.9; text-align: right">{{ time }}</p>
+<p style="font-size: 13px; color: var(--muted)"><span dir="ltr">UTC+3</span> · السعودية</p>
+</div>
+<a class="cta lime" href="https://omaralmayouf.com/assets/resume-BmuBRhMJ.pdf" style="flex: 1 1 150px; min-width: 0; min-height: 150px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; background: #C4F23A; color: #0F1012; border: 1.5px solid #0F1012; border-radius: 28px">
+<span style="font-family: Handjet, 'Courier New', monospace; font-size: 22px; font-weight: 500; line-height: 1.2">السيرة الذاتية</span>
+<span style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; font-weight: 700">تحميل PDF<svg width="26" height="26" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round"><path d="M8 2v8M5 7l3 3 3-3M3 13h10"></path></svg></span>
+</a>
+</div>
+</div>
+</section>
+
+<section id="work" style="margin-top: 80px; display: flex; flex-direction: column; gap: 16px">
+<div style="padding: 0 8px 16px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 32px">
+<h2 style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; font-size: clamp(40px, 4.4vw, 64px); font-weight: 800; line-height: 1.25"><span aria-hidden="true" style="font-family: Handjet, 'Courier New', monospace; font-size: 0.5em; font-weight: 600; color: var(--link)">01</span>الأعمال<span lang="en" dir="ltr" aria-hidden="true" style="font-family: Handjet, 'Courier New', monospace; font-size: 0.5em; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted)">Work</span></h2>
+<p style="max-width: 420px; color: var(--muted); text-wrap: pretty">مكتبة مفتوحة المصدر أولًا، ثم مشروع التخرج بشقّيه، وبعدهما بقية المشاريع.</p>
+</div>
+
+<article style="padding: 32px; display: flex; flex-wrap: wrap; gap: 24px; background: var(--tile); border-radius: 28px">
+<div style="flex: 1.1 1 480px; min-width: 0; display: flex; flex-direction: column">
+<div style="position: relative; aspect-ratio: 16/10; overflow: hidden; background: #C4F23A; border-radius: 20px">
+<img src="/_blob/644dbfd1ce2ea0de26b4300e529db5f4" alt="كرات زرقاء تصطف خلف بوابة صغيرة على مسار أبيض، والبوابة تسمح بمرور كرة واحدة في كل مرة" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover">
+<sc-if value="{{ film }}" hint-placeholder-val="{{ true }}">
+<video src="/_blob/af69a804ae1ac58c808e642d58fd4a87" poster="/_blob/644dbfd1ce2ea0de26b4300e529db5f4" autoplay="autoplay" muted="muted" loop="loop" playsinline="playsinline" preload="auto" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover"></video>
+</sc-if>
+</div>
+<p style="margin-top: 24px; font-family: Handjet, 'Courier New', monospace; font-size: 22px; font-weight: 500; line-height: 1.2; color: var(--link)">مفتوح المصدر · مكتبة <span dir="ltr">Java</span></p>
+<h3 dir="ltr" lang="en" style="margin-top: 8px; font-size: clamp(28px, 2.8vw, 40px); font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; text-align: right">Spring Redis Rate Limiter</h3>
+<p style="margin-top: 12px; max-width: 600px; font-size: 17px; line-height: 1.8; color: var(--muted); text-wrap: pretty">مكتبة لتحديد معدّل الطلبات في Spring Boot تعتمد على Redis. أضف <code dir="ltr" style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 15px; color: var(--ink)">@RateLimit</code> فوق أي دالة لتطبّق حدًّا لكل مستخدم أو بريد إلكتروني أو عنوان IP، أو حدًّا عامًّا، على جميع النُّسخ العاملة.</p>
+<div style="margin-top: auto; padding-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 12px">
+<a href="https://github.com/OmarAlMayouf/spring-redis-ratelimiter" style="min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; font-size: 15px; font-weight: 600">الكود على GitHub<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M11 11 5 5M10 5H5v5"></path></svg></a>
+</div>
+</div>
+<div style="flex: 1 1 440px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 16px; background: #111114; color: #F3F3EE; border-radius: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px">
+<p style="font-family: Handjet, 'Courier New', monospace; font-size: 24px; font-weight: 600; line-height: 1.2; color: #C4F23A">تجربة حيّة</p>
+<p style="font-size: 13px; color: #A6A7AD">محاكاة داخل متصفحك</p>
+</div>
+<sc-if value="{{ guard }}" hint-placeholder-val="{{ true }}">
+<div class="v3stage" dir="ltr" style="position: relative; flex: 0 0 auto; height: 204px; overflow: hidden; background: #1B1B20; border-radius: 12px">
+<p dir="rtl" aria-hidden="true" style="position: absolute; top: 10px; left: 14px; right: 14px; text-align: center; font-size: 13.5px; line-height: 20px; color: #F3F3EE">{{ sayAr }}</p>
+<span aria-hidden="true" style="position: absolute; left: 14px; right: 14px; bottom: 20px; height: 12px; background: #F3F3EE; border-radius: 999px"></span>
+<span aria-hidden="true" style="position: absolute; left: 22px; bottom: 30px; width: 18px; height: 18px; background: #7466FF; border-radius: 50%"></span>
+<span aria-hidden="true" style="position: absolute; left: 42px; bottom: 30px; width: 18px; height: 18px; background: #7466FF; border-radius: 50%"></span>
+<span aria-hidden="true" style="position: absolute; left: 62px; bottom: 30px; width: 18px; height: 18px; background: #7466FF; border-radius: 50%"></span>
+<span aria-hidden="true" style="position: absolute; left: 82px; bottom: 30px; width: 18px; height: 18px; background: #7466FF; border-radius: 50%; animation: {{ ballAnim }} 900ms ease-in-out both"></span>
+<sc-for list="{{ passed }}" as="ball" hint-placeholder-count="0">
+<span aria-hidden="true" style="position: absolute; right: {{ ball.right }}; bottom: 30px; width: 18px; height: 18px; background: #7466FF; border-radius: 50%"></span>
+</sc-for>
+<button class="v3guard" type="button" ref="{{ guardRef }}" onClick="{{ poke }}" aria-label="الحارس. اضغط لتعرف ما يفعله." data-pose="idle" style="position: absolute; left: calc(55% - 38px); bottom: 31px; width: 93px; height: 108px; padding: 0; background: transparent; border: 0; cursor: pointer">
+<span class="v5shadow"></span>
+<span class="v5body">
+<span class="v5breath">
+<img class="v5g v5g-idle" src="/_blob/3c9d45e386872728b1683cdd6069a1cb" alt="" draggable="false">
+<img class="v5g v5g-blink" src="/_blob/717143c62a9a35e96912d12cf8b2c061" alt="" draggable="false">
+<img class="v5g v5g-crouch" src="/_blob/0d4d1c0722f8496702a43fd8e7845a1d" alt="" draggable="false">
+<img class="v5g v5g-jump" src="/_blob/69189fab4abf8769a5e56697201ef1f3" alt="" draggable="false">
+<img class="v5g v5g-stop" src="/_blob/f581347728abb584c79bddfaac7b2279" alt="" draggable="false">
+<img class="v5g v5g-laugh" src="/_blob/3fbc2a4fc92a90bb4aa7bd254d060caa" alt="" draggable="false">
+</span>
+</span>
+</button>
+</div>
+</sc-if>
+<pre dir="ltr" style="margin: 0; padding: 14px 16px; overflow-x: auto; background: #1B1B20; border-radius: 12px; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 13px; line-height: 1.7; text-align: left; color: #F3F3EE"><code><span style="color: #C4F23A">@RateLimit</span>(limit = 3, duration = 10, key = <span style="color: #A69EFF">"#phone"</span>)
+<span style="color: #C4F23A">@PostMapping</span>(<span style="color: #A69EFF">"/send-otp"</span>)
+public String sendOtp(<span style="color: #C4F23A">@RequestParam</span> String phone) { ... }</code></pre>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px">
+<button class="cta lime" type="button" onClick="{{ send }}" style="min-height: 52px; padding: 0 24px; background: #C4F23A; color: #0F1012; border: 0; border-radius: 999px; font-weight: 700; cursor: pointer">أرسل طلبًا</button>
+<div aria-hidden="true" style="display: flex; gap: 6px">
+<sc-for list="{{ slots }}" as="slot" hint-placeholder-count="3">
+<span style="width: 18px; height: 18px; border-radius: 4px; background: {{ slot.bg }}"></span>
+</sc-for>
+</div>
+<p role="status" style="font-size: 14px; color: #A6A7AD">{{ statusAr }}</p>
+</div>
+<div dir="ltr" style="flex: 1 1 auto; min-height: 132px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: flex-end; background: #1B1B20; border-radius: 12px; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12.5px; line-height: 1.8; text-align: left">
+<sc-if value="{{ logEmpty }}" hint-placeholder-val="{{ true }}">
+<p dir="rtl" style="font-family: Alexandria, 'Segoe UI', Tahoma, sans-serif; font-size: 13px; text-align: right; color: #8D8E95">ثلاثة طلبات كل عشر ثوانٍ: اضغط الزر مرة رابعة</p>
+</sc-if>
+<sc-for list="{{ log }}" as="row" hint-placeholder-count="0">
+<p style="color: {{ row.color }}">{{ row.line }}</p>
+</sc-for>
+</div>
+</div>
+</article>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px">
+<article style="min-width: 0; padding: 20px 20px 28px; background: var(--tile); border-radius: 28px">
+<div style="position: relative; aspect-ratio: 5/4; overflow: hidden; background: #3B2DEB; border-radius: 20px">
+<img src="/_blob/6db4e17117af9b659fde13efbacdbdfa" alt="هاتف يعرض خريطة عليها ثلاثة دبابيس مواقع، وبجانبه علبة دواء وكبسولات" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover">
+<sc-if value="{{ film }}" hint-placeholder-val="{{ true }}">
+<video src="/_blob/3f2461a05ddb4c8b02ebecaf9712967d" poster="/_blob/6db4e17117af9b659fde13efbacdbdfa" autoplay="autoplay" muted="muted" loop="loop" playsinline="playsinline" preload="auto" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover"></video>
+</sc-if>
+</div>
+<div style="padding: 0 8px">
+<p style="margin-top: 24px; font-family: Handjet, 'Courier New', monospace; font-size: 22px; font-weight: 500; line-height: 1.2; color: var(--link)">مشروع التخرج · تطبيق جوال</p>
+<h3 dir="ltr" lang="en" style="margin-top: 8px; font-size: clamp(24px, 2.2vw, 30px); font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; text-align: right">Pharmaseek</h3>
+<p style="margin-top: 10px; max-width: 540px; line-height: 1.8; color: var(--muted); text-wrap: pretty">تطبيق واحد يجمع قواعد بيانات الصيدليات: ابحث عن الدواء، قارن الأسعار، اعثر على أقرب صيدلية في الرياض يتوفر فيها، واضبط تذكيراتك.</p>
+<p dir="ltr" style="margin-top: 14px; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12.5px; line-height: 1.6; text-align: right; color: var(--muted)">React Native · JavaScript · Tailwind CSS · Appwrite</p>
+<p style="margin-top: 14px"><a href="https://github.com/OmarAlMayouf/Pharmaseek" style="min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; font-size: 15px; font-weight: 600">الكود على GitHub<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M11 11 5 5M10 5H5v5"></path></svg></a></p>
+</div>
+</article>
+<article style="min-width: 0; padding: 20px 20px 28px; background: var(--tile); border-radius: 28px">
+<div style="position: relative; aspect-ratio: 5/4; overflow: hidden; background: #FF5C39; border-radius: 20px">
+<img src="/_blob/7230a85dd682e7323e47e8c6f66271d4" alt="حاسوب محمول يعرض لوحة تحكم فيها رسم بياني، وبجانبه رف عليه علب أدوية" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover">
+<sc-if value="{{ film }}" hint-placeholder-val="{{ true }}">
+<video src="/_blob/214af1ab173c574dfab8fbf16ca91be4" poster="/_blob/7230a85dd682e7323e47e8c6f66271d4" autoplay="autoplay" muted="muted" loop="loop" playsinline="playsinline" preload="auto" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover"></video>
+</sc-if>
+</div>
+<div style="padding: 0 8px">
+<p style="margin-top: 24px; font-family: Handjet, 'Courier New', monospace; font-size: 22px; font-weight: 500; line-height: 1.2; color: var(--link)">مشروع التخرج · لوحة إدارة</p>
+<h3 dir="ltr" lang="en" style="margin-top: 8px; font-size: clamp(24px, 2.2vw, 30px); font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; text-align: right">Pharmaseek Admin Portal</h3>
+<p style="margin-top: 10px; max-width: 540px; line-height: 1.8; color: var(--muted); text-wrap: pretty">جانب المشرفين: إدارة مخزون كل فرع، وإدارة الفروع نفسها، ومتابعة تحليلات لوحة التحكم، والرد على استفسارات المستخدمين.</p>
+<p dir="ltr" style="margin-top: 14px; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12.5px; line-height: 1.6; text-align: right; color: var(--muted)">React · TypeScript · Tailwind CSS · Appwrite</p>
+<p style="margin-top: 14px"><a href="https://github.com/OmarAlMayouf/Pharmaseek-Admin-Portal" style="min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; font-size: 15px; font-weight: 600">الكود على GitHub<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M11 11 5 5M10 5H5v5"></path></svg></a></p>
+</div>
+</article>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 16px">
+<article style="min-width: 0; padding: 12px 12px 16px; display: flex; flex-direction: column; background: var(--tile); border-radius: 28px">
+<img src="/_blob/04b93e0affd50e705541a929d4b1a25c" alt="لوحة كانبان عليها بطاقات ملوّنة، وإحداها أثناء النقل" style="width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 18px">
+<div style="flex: 1 1 auto; padding: 0 8px; display: flex; flex-direction: column">
+<h3 dir="ltr" lang="en" style="margin-top: 16px; font-size: 18px; font-weight: 700; line-height: 1.3; text-align: right">Dev Daily Tasks</h3>
+<p style="margin-top: 6px; font-size: 14.5px; line-height: 1.7; color: var(--muted)">لوحة مهام بأسلوب كانبان للمطورين، مع الأولويات والتصفية والوضع الداكن.</p>
+<div style="margin-top: auto; padding-top: 8px; display: flex; gap: 18px; font-size: 15px; font-weight: 600">
+<a href="https://github.com/OmarAlMayouf/dev-daily-tasks" style="min-height: 44px; display: inline-flex; align-items: center; gap: 6px">الكود<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M11 11 5 5M10 5H5v5"></path></svg></a>
+<a href="https://omaralmayouf.github.io/dev-daily-tasks" style="min-height: 44px; display: inline-flex; align-items: center; gap: 6px">عرض حي<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M11 11 5 5M10 5H5v5"></path></svg></a>
+</div>
+</div>
+</article>
+<article style="min-width: 0; padding: 12px 12px 16px; display: flex; flex-direction: column; background: var(--tile); border-radius: 28px">
+<img src="/_blob/3b2eadc1d192dd25833bbcf25c743033" alt="لوح تصوير سينمائي وخمس نجوم وعلبة فشار" style="width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 18px">
+<div style="flex: 1 1 auto; padding: 0 8px; display: flex; flex-direction: column">
+<h3 dir="ltr" lang="en" style="margin-top: 16px; font-size: 18px; font-weight: 700; line-height: 1.3; text-align: right">Movie &amp; TV Show Ratings</h3>
+<p style="margin-top: 6px; font-size: 14.5px; line-height: 1.7; color: var(--muted)">تصفّح الأفلام والمسلسلات وقيّمها في تطبيق React يعمل على Firebase.</p>
+<div style="margin-top: auto; padding-top: 8px; display: flex; gap: 18px; font-size: 15px; font-weight: 600">
+<a href="https://github.com/OmarAlMayouf/Movie_Ratings" style="min-height: 44px; display: inline-flex; align-items: center; gap: 6px">الكود<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M11 11 5 5M10 5H5v5"></path></svg></a>
+<a href="https://omaralmayouf.github.io/Movie_Ratings/" style="min-height: 44px; display: inline-flex; align-items: center; gap: 6px">عرض حي<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M11 11 5 5M10 5H5v5"></path></svg></a>
+</div>
+</div>
+</article>
+<article style="min-width: 0; padding: 12px 12px 16px; display: flex; flex-direction: column; background: var(--tile); border-radius: 28px">
+<img src="/_blob/ca01b96e9f57fdec2aa58db7046f43ad" alt="سيارة لعبة عليها بطاقة سعر وبجانبها مفتاح" style="width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 18px">
+<div style="flex: 1 1 auto; padding: 0 8px; display: flex; flex-direction: column">
+<h3 dir="ltr" lang="en" style="margin-top: 16px; font-size: 18px; font-weight: 700; line-height: 1.3; text-align: right">Car Sales App</h3>
+<p style="margin-top: 6px; font-size: 14.5px; line-height: 1.7; color: var(--muted)">تطبيق جوال لبيع السيارات وشرائها بين الأفراد: عروض وتصفّح ومراسلة مباشرة.</p>
+<div style="margin-top: auto; padding-top: 8px; display: flex; gap: 18px; font-size: 15px; font-weight: 600">
+<a href="https://github.com/OmarAlMayouf/CarSalesApp" style="min-height: 44px; display: inline-flex; align-items: center; gap: 6px">الكود<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M11 11 5 5M10 5H5v5"></path></svg></a>
+</div>
+</div>
+</article>
+<article style="min-width: 0; padding: 12px 12px 16px; display: flex; flex-direction: column; background: var(--tile); border-radius: 28px">
+<img src="/_blob/acd02d2b2e5f29c7308feb91d2977c10" alt="رزمة ملاحظات وفقاعة محادثة وجرس إشعارات" style="width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 18px">
+<div style="flex: 1 1 auto; padding: 0 8px; display: flex; flex-direction: column">
+<h3 dir="ltr" lang="en" style="margin-top: 16px; font-size: 18px; font-weight: 700; line-height: 1.3; text-align: right">Note Sharing App</h3>
+<p style="margin-top: 6px; font-size: 14.5px; line-height: 1.7; color: var(--muted)">ملاحظات جماعية على الجوال، بإشعارات فورية عند نشر أي جديد.</p>
+<div style="margin-top: auto; padding-top: 8px; display: flex; gap: 18px; font-size: 15px; font-weight: 600">
+<a href="https://github.com/OmarAlMayouf/NoteSharingApp" style="min-height: 44px; display: inline-flex; align-items: center; gap: 6px">الكود<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M11 11 5 5M10 5H5v5"></path></svg></a>
+</div>
+</div>
+</article>
+<article style="min-width: 0; padding: 12px 12px 16px; display: flex; flex-direction: column; background: var(--tile); border-radius: 28px">
+<img src="/_blob/87dbe95a4ef4b3b85a29234641a14ca4" alt="رف عليه علب أدوية وفيه خانة فارغة، وبجانبه لوح ملاحظات" style="width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 18px">
+<div style="flex: 1 1 auto; padding: 0 8px; display: flex; flex-direction: column">
+<h3 dir="ltr" lang="en" style="margin-top: 16px; font-size: 18px; font-weight: 700; line-height: 1.3; text-align: right">Pharmacy Inventory System</h3>
+<p style="margin-top: 6px; font-size: 14.5px; line-height: 1.7; color: var(--muted)">نظام ويب لمتابعة مخزون الصيدلية وتواريخ الانتهاء، مبني على Django.</p>
+<div style="margin-top: auto; padding-top: 8px; display: flex; gap: 18px; font-size: 15px; font-weight: 600">
+<a href="https://github.com/OmarAlMayouf/IS424-Project" style="min-height: 44px; display: inline-flex; align-items: center; gap: 6px">الكود<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M11 11 5 5M10 5H5v5"></path></svg></a>
+</div>
+</div>
+</article>
+</div>
+<p style="padding: 0 8px"><a href="https://github.com/OmarAlMayouf" style="min-height: 44px; display: inline-flex; align-items: center; gap: 8px; font-weight: 600">كل المستودعات على GitHub<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M11 11 5 5M10 5H5v5"></path></svg></a></p>
+</section>
+
+<section id="experience" style="margin-top: 80px; display: flex; flex-direction: column; gap: 16px">
+<div style="padding: 0 8px 16px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 32px">
+<h2 style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; font-size: clamp(40px, 4.4vw, 64px); font-weight: 800; line-height: 1.25"><span aria-hidden="true" style="font-family: Handjet, 'Courier New', monospace; font-size: 0.5em; font-weight: 600; color: var(--link)">02</span>الخبرة<span lang="en" dir="ltr" aria-hidden="true" style="font-family: Handjet, 'Courier New', monospace; font-size: 0.5em; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted)">Experience</span></h2>
+<p style="max-width: 420px; color: var(--muted); text-wrap: pretty">في تكامل القابضة بالرياض منذ يوليو 2025: متدربًا تعاونيًّا أولًا، ثم بدوام كامل.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 1.5 1 560px; min-width: 0; padding: 32px; background: var(--tile); border-radius: 28px">
+<article>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px">
+<h3 style="font-size: 24px; font-weight: 700; line-height: 1.4">مساعد مهندس البرمجيات</h3>
+<p style="font-family: Handjet, 'Courier New', monospace; font-size: 22px; font-weight: 500; color: var(--muted)">فبراير 2026 إلى الآن</p>
+</div>
+<p style="margin-top: 4px; font-size: 15px; font-weight: 500; color: var(--link)">تكامل القابضة · دوام كامل</p>
+<p style="margin-top: 12px; max-width: 640px; font-size: 16.5px; line-height: 1.8; text-wrap: pretty">أعمل بدوام كامل على أنظمة إنتاجية، وأساهم باستمرار في تطوير الخصائص الجديدة.</p>
+</article>
+<article style="margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--line)">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px">
+<h3 style="font-size: 24px; font-weight: 700; line-height: 1.4">متدرب تعاوني <span dir="ltr" lang="en" style="font-weight: 500; color: var(--muted)">(Co-op)</span></h3>
+<p style="font-family: Handjet, 'Courier New', monospace; font-size: 22px; font-weight: 500; color: var(--muted)">يوليو 2025 إلى فبراير 2026</p>
+</div>
+<p style="margin-top: 4px; font-size: 15px; font-weight: 500; color: var(--link)">تكامل القابضة · 7 أشهر</p>
+<ul style="margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 12px 32px; font-size: 15px; line-height: 1.75; color: var(--muted)">
+<li style="display: flex; align-items: flex-start; gap: 12px"><span aria-hidden="true" style="flex: 0 0 auto; margin-top: 10px; width: 7px; height: 7px; background: var(--link)"></span><span>طوّرت خصائص إنتاجية وحسّنتها عبر بيئات متعددة باستخدام GitLab</span></li>
+<li style="display: flex; align-items: flex-start; gap: 12px"><span aria-hidden="true" style="flex: 0 0 auto; margin-top: 10px; width: 7px; height: 7px; background: var(--link)"></span><span>بنيت حلولًا متكاملة باستخدام React و Spring Boot وواجهات REST و SQL</span></li>
+<li style="display: flex; align-items: flex-start; gap: 12px"><span aria-hidden="true" style="flex: 0 0 auto; margin-top: 10px; width: 7px; height: 7px; background: var(--link)"></span><span>التزمت بمبادئ الكود النظيف واستراتيجية التفريع في Git، وشاركت في مراجعات الكود</span></li>
+<li style="display: flex; align-items: flex-start; gap: 12px"><span aria-hidden="true" style="flex: 0 0 auto; margin-top: 10px; width: 7px; height: 7px; background: var(--link)"></span><span>راجعت تغييرات قواعد البيانات وتحققت منها عبر Bytebase قبل ربطها بالخلفية</span></li>
+<li style="display: flex; align-items: flex-start; gap: 12px"><span aria-hidden="true" style="flex: 0 0 auto; margin-top: 10px; width: 7px; height: 7px; background: var(--link)"></span><span>عملت ضمن فريق يتبع Agile/Kanban على Jira، باجتماعات يومية قصيرة</span></li>
+<li style="display: flex; align-items: flex-start; gap: 12px"><span aria-hidden="true" style="flex: 0 0 auto; margin-top: 10px; width: 7px; height: 7px; background: var(--link)"></span><span>كتبت التوثيق التقني وصفحات Confluence لسير العمل وخصائص النظام</span></li>
+<li style="display: flex; align-items: flex-start; gap: 12px"><span aria-hidden="true" style="flex: 0 0 auto; margin-top: 10px; width: 7px; height: 7px; background: var(--link)"></span><span>أتممت تدريبًا داخليًّا في تطوير الخلفية: التخزين المؤقت عبر Redis، و Liquibase، وأمان JWT، واختبارات Mockito، وأساسيات CI/CD</span></li>
+</ul>
+</article>
+</div>
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="flex: 1 1 auto; padding: 32px; background: var(--tile); border-radius: 28px">
+<h3 style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 24px; font-weight: 700; line-height: 1.4">التقنيات<span lang="en" dir="ltr" aria-hidden="true" style="font-family: Handjet, 'Courier New', monospace; font-size: 22px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted)">Stack</span></h3>
+<p style="margin-top: 20px; font-size: 14px; font-weight: 600; color: var(--muted)">الواجهة الأمامية</p>
+<ul dir="ltr" style="margin-top: 8px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; font-size: 14px; line-height: 20px">
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">React</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">TypeScript</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">Redux</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">React Query</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">Tailwind CSS</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">HTML/CSS</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">Jest</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">Figma</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">Responsive design</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">Performance optimization</li>
+</ul>
+<p style="margin-top: 20px; font-size: 14px; font-weight: 600; color: var(--muted)">الخلفية</p>
+<ul dir="ltr" style="margin-top: 8px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; font-size: 14px; line-height: 20px">
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">Java</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">Spring Boot</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">REST APIs</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">JWT</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">Redis</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">JUnit</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">Mockito</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">Swagger/OpenAPI</li>
+</ul>
+<p style="margin-top: 20px; font-size: 14px; font-weight: 600; color: var(--muted)">البيانات والأدوات</p>
+<ul dir="ltr" style="margin-top: 8px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; font-size: 14px; line-height: 20px">
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">PostgreSQL</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">SQLite</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">Git</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">GitLab</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">Docker</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">CI/CD</li>
+<li style="padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px">Jira</li>
+</ul>
+</div>
+<div style="padding: 24px 28px; background: var(--inv-bg); color: var(--inv-ink); border-radius: 28px">
+<p style="font-family: Handjet, 'Courier New', monospace; font-size: 22px; font-weight: 500; line-height: 1.2; color: var(--inv-muted)">التعليم</p>
+<p style="margin-top: 6px; font-size: 20px; font-weight: 600; line-height: 1.5">نظم المعلومات، جامعة الملك سعود</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="about" style="margin-top: 80px; display: flex; flex-direction: column; gap: 16px">
+<div style="padding: 0 8px 16px">
+<h2 style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; font-size: clamp(40px, 4.4vw, 64px); font-weight: 800; line-height: 1.25"><span aria-hidden="true" style="font-family: Handjet, 'Courier New', monospace; font-size: 0.5em; font-weight: 600; color: var(--link)">03</span>نبذة<span lang="en" dir="ltr" aria-hidden="true" style="font-family: Handjet, 'Courier New', monospace; font-size: 0.5em; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted)">About</span></h2>
+</div>
+<div style="padding: 32px; display: flex; flex-wrap: wrap; gap: 32px 40px; background: var(--tile); border-radius: 28px">
+<div class="portrait" style="position: relative; overflow: hidden; background: #3B2DEB; border-radius: 20px">
+<img src="/_blob/19671652130174be94cb216b62bbd45a" alt="صورة عمر المعيوف" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-position: 50% 100%">
+</div>
+<div style="flex: 2 1 320px; min-width: 0">
+<h3 style="max-width: 640px; font-size: clamp(26px, 2.6vw, 36px); font-weight: 800; line-height: 1.4; text-wrap: balance">خريج نظم معلومات يبني برمجيات إنتاجية في الرياض.</h3>
+<p style="margin-top: 18px; max-width: 640px; font-size: 16.5px; line-height: 1.85; color: var(--muted); text-wrap: pretty">درست نظم المعلومات في جامعة الملك سعود، وأعمل اليوم مساعد مهندس البرمجيات في تكامل القابضة. أهتم ببناء تطبيقات تتمحور حول المستخدم وقابلة للتوسع، بمعمارية نظيفة وأداء قوي.</p>
+<p style="margin-top: 14px; max-width: 640px; font-size: 16.5px; line-height: 1.85; color: var(--muted); text-wrap: pretty">عمليًّا يعني ذلك React و Spring Boot وواجهات REST وأنظمة قائمة على قواعد البيانات. أستمتع بتحويل المتطلبات المعقدة إلى برمجيات سهلة وموثوقة وجاهزة للإنتاج.</p>
+<div style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px 12px">
+<a href="https://www.linkedin.com/in/omaralmayouf" style="min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; font-weight: 600">LinkedIn<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M11 11 5 5M10 5H5v5"></path></svg></a>
+<a href="https://github.com/OmarAlMayouf" style="min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; font-weight: 600">GitHub<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M11 11 5 5M10 5H5v5"></path></svg></a>
+</div>
+</div>
+<dl style="flex: 1 1 240px; min-width: 0; align-self: flex-start">
+<div style="padding: 14px 0; border-top: 1px solid var(--line)">
+<dt style="font-size: 13.5px; font-weight: 600; color: var(--muted)">المقر</dt>
+<dd style="margin-top: 2px; font-weight: 500">الرياض، المملكة العربية السعودية</dd>
+</div>
+<div style="padding: 14px 0; border-top: 1px solid var(--line)">
+<dt style="font-size: 13.5px; font-weight: 600; color: var(--muted)">الدور</dt>
+<dd style="margin-top: 2px; font-weight: 500">مساعد مهندس البرمجيات، تكامل القابضة</dd>
+</div>
+<div style="padding: 14px 0; border-top: 1px solid var(--line)">
+<dt style="font-size: 13.5px; font-weight: 600; color: var(--muted)">التركيز</dt>
+<dd style="margin-top: 2px; font-weight: 500">تطوير الويب المتكامل: React و Spring Boot</dd>
+</div>
+<div style="padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)">
+<dt style="font-size: 13.5px; font-weight: 600; color: var(--muted)">مفتوح المصدر</dt>
+<dd dir="ltr" style="margin-top: 2px; font-weight: 500; text-align: right">spring-redis-ratelimiter v1.0.2</dd>
+</div>
+</dl>
+</div>
+</section>
+
+<section class="lime" id="contact" style="--link: #3B2DEB; margin-top: 16px; padding: 40px; display: flex; flex-wrap: wrap; gap: 32px 56px; background: #C4F23A; color: #0F1012; border-radius: 28px">
+<div style="flex: 1.2 1 440px; min-width: 0; display: flex; flex-direction: column">
+<p style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-family: Handjet, 'Courier New', monospace; font-size: 26px; font-weight: 600; line-height: 1.2">04 · تواصل<span lang="en" dir="ltr" aria-hidden="true" style="letter-spacing: 0.06em; text-transform: uppercase">Contact</span></p>
+<h2 style="margin-top: 16px; max-width: 640px; font-size: clamp(36px, 4.6vw, 68px); font-weight: 800; line-height: 1.3; text-wrap: balance">لديك وظيفة أو مشروع أو سؤال؟ لنتحدث.</h2>
+<p style="margin-top: auto; padding-top: 28px"><a dir="ltr" href="mailto:omaralmayouf@gmail.com" style="min-height: 44px; display: inline-flex; align-items: center; font-size: clamp(20px, 2vw, 28px); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px">omaralmayouf@gmail.com</a></p>
+<div style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 0 28px; font-weight: 600">
+<a href="https://github.com/OmarAlMayouf" style="min-height: 44px; display: inline-flex; align-items: center; gap: 8px">GitHub<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M11 11 5 5M10 5H5v5"></path></svg></a>
+<a href="https://www.linkedin.com/in/omaralmayouf" style="min-height: 44px; display: inline-flex; align-items: center; gap: 8px">LinkedIn<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M11 11 5 5M10 5H5v5"></path></svg></a>
+<a href="https://omaralmayouf.com/assets/resume-BmuBRhMJ.pdf" style="min-height: 44px; display: inline-flex; align-items: center; gap: 8px">السيرة الذاتية<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M8 2v8M5 7l3 3 3-3M3 13h10"></path></svg></a>
+</div>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; max-width: 520px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="ar-name" style="font-size: 14px; line-height: 22px; font-weight: 600">الاسم</label>
+<input id="ar-name" type="text" style="height: 48px; padding: 0 14px; background: #FFFFFF; border: 1.5px solid #0F1012; border-radius: 12px; color: #0F1012; font-family: inherit; font-size: 16px">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="ar-email" style="font-size: 14px; line-height: 22px; font-weight: 600">البريد الإلكتروني</label>
+<input id="ar-email" type="email" dir="ltr" style="height: 48px; padding: 0 14px; background: #FFFFFF; border: 1.5px solid #0F1012; border-radius: 12px; color: #0F1012; font-family: inherit; font-size: 16px">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="ar-message" style="font-size: 14px; line-height: 22px; font-weight: 600">الرسالة</label>
+<textarea id="ar-message" style="height: 112px; padding: 12px 14px; resize: vertical; background: #FFFFFF; border: 1.5px solid #0F1012; border-radius: 12px; color: #0F1012; font-family: inherit; font-size: 16px; line-height: 1.7"></textarea>
+</div>
+<button type="button" style="margin-top: 4px; min-height: 52px; background: #0F1012; color: #F3F3EE; border: 0; border-radius: 999px; font-weight: 700; cursor: pointer">أرسل الرسالة</button>
+</div>
+</section>
+
+</main>
+
+<footer style="width: 100%; max-width: 1440px; margin: 0 auto; padding: 24px clamp(24px, 4.7%, 68px) 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; font-size: 13.5px; color: var(--muted)">
+<p>© 2026 عمر المعيوف</p>
+<button type="button" class="v6link" style="min-height: 44px; display: inline-flex; align-items: center; gap: 8px; font-weight: 600" onClick="{{ goTop }}">إلى الأعلى<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M8 13V3M4 7l4-4 4 4"></path></svg></button>
+</footer>
+
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","ar"],"default":"en","section":"View"},"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"View"},"menu":{"editor":"boolean","default":false,"section":"View"},"field":{"editor":"boolean","default":false,"section":"Wide screens"},"film":{"editor":"boolean","default":true,"section":"Motion"},"monkey":{"editor":"boolean","default":true,"section":"Character"},"guard":{"editor":"boolean","default":true,"section":"Character"},"$preview":{"width":1440,"height":5300}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    this._tick = setInterval(() => {
+      const s = this.state || {};
+      const now = Date.now();
+      const active = !!s.winStart && now - s.winStart < 11000;
+      const poked = !!s.pokeAt && now - s.pokeAt < 4200;
+      const minute = new Date().getMinutes();
+      if (active || poked || minute !== this._minute) {
+        this._minute = minute;
+        this.forceUpdate();
+      }
+    }, 1000);
+    this._mounted = true;
+    this._onScroll = () => this._queue();
+    document.addEventListener('scroll', this._onScroll, { capture: true, passive: true });
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    window.addEventListener('resize', this._onScroll, { passive: true });
+    this._late = [80, 600, 2000].map((ms) => setTimeout(() => this._queue(), ms));
+    this._queue();
+    this._onKey = (e) => {
+      if (e && e.key === 'Escape' && this._menu) this.setState({ menu: false });
+    };
+    document.addEventListener('keydown', this._onKey);
+    this._life();
+    // a first wave once it has dropped in
+    this._hello = setTimeout(() => this._rMove('wave'), 1700);
+  }
+  componentWillUnmount() {
+    clearInterval(this._tick);
+    this._mounted = false;
+    document.removeEventListener('scroll', this._onScroll, { capture: true });
+    window.removeEventListener('scroll', this._onScroll);
+    window.removeEventListener('resize', this._onScroll);
+    document.removeEventListener('keydown', this._onKey);
+    (this._late || []).forEach(clearTimeout);
+    clearTimeout(this._idle);
+    clearTimeout(this._awayT);
+    clearTimeout(this._lifeT);
+    clearTimeout(this._hello);
+    (this._gT || []).forEach(clearTimeout);
+    if (this._raf) cancelAnimationFrame(this._raf);
+  }
+  _queue() {
+    if (this._raf || !this._mounted) return;
+    this._raf = requestAnimationFrame(() => {
+      this._raf = 0;
+      this._measure();
+    });
+  }
+  _scroller() {
+    // the nearest ancestor that really scrolls (a device frame), or null for the window
+    for (let el = this._root.parentElement; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
+      const oy = getComputedStyle(el).overflowY;
+      if ((oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight + 1) return el;
+    }
+    return null;
+  }
+  _measure() {
+    const root = this._root;
+    if (!root || !root.isConnected) return;
+    const sc = this._scroller();
+    this._sc = sc;
+    const de = document.scrollingElement || document.documentElement;
+    const view = sc ? sc.clientHeight : window.innerHeight;
+    const top = sc ? sc.scrollTop : (window.pageYOffset || de.scrollTop || 0);
+    const max = Math.max(0, (sc ? sc.scrollHeight : de.scrollHeight) - view);
+    const p = max > 4 ? Math.min(1, Math.max(0, top / max)) : 0;
+    const prev = this._top;
+    this._top = top;
+    this._p = p;
+    // the rope monkey is there on every screen size, unless it has been switched off
+    const rig = this._rig;
+    const rope = !!rig && rig.isConnected && rig.offsetWidth > 0;
+    this._handoff(sc, view, max, p, rope);
+    this._gSync();
+    if (!rope) return;
+    const mh = (this._fig && this._fig.offsetHeight) || 160;
+    // rope length: from just under the header to just above the bottom edge of the screen
+    const start = 100;
+    const end = Math.max(start, Math.min(view - mh - 28, start + max));
+    const len = start + (end - start) * p;
+    const swing = len + mh / 2;
+    rig.style.setProperty('--len', len.toFixed(1) + 'px');
+    rig.style.setProperty('--amp', Math.min(2.4, Math.max(0.4, 300 / swing)).toFixed(2));
+    if (prev !== undefined && Math.abs(top - prev) > 0.5) {
+      const side = rig.getAttribute('dir') === 'rtl' ? -1 : 1;
+      const tug = Math.min(3, Math.max(0.5, 400 / swing)) * (top > prev ? 1 : -1) * side;
+      this._sliding = true;
+      rig.style.setProperty('--kick', tug.toFixed(2));
+      clearTimeout(this._idle);
+      this._idle = setTimeout(() => {
+        this._sliding = false;
+        if (this._rig) this._rig.style.setProperty('--kick', '0');
+        this._pose();
+      }, 260);
+    }
+    this._pose();
+  }
+  _handoff(sc, view, max, p, rope) {
+    // One monkey at a time. Where the rope monkey exists and the page scrolls, the gatekeeper is in its demo
+    // only while the demo sits in the reading zone (or is being used), and the rope monkey climbs away for it.
+    // Everywhere else the gatekeeper arrives the first time its demo is on screen, and stays.
+    const g = this._guard;
+    const stage = g && g.isConnected ? g.parentElement : null;
+    let demo = false;
+    let away = false;
+    if (stage) {
+      const r = stage.getBoundingClientRect();
+      const y0 = sc ? sc.getBoundingClientRect().top : 0;
+      const shown = Math.min(r.bottom, y0 + view) - Math.max(r.top, y0);
+      if (rope && max > 4) {
+        const was = !!this._demo;
+        const onScreen = shown > 40;
+        if (!onScreen) this._engaged = false;
+        const centre = r.top + r.height / 2;
+        const inZone = p >= 0.02 && centre < y0 + view * (was ? 0.86 : 0.78) && r.bottom > y0 + (was ? 150 : 190);
+        demo = onScreen && (!!this._engaged || inZone);
+        away = demo;
+      } else {
+        demo = !!this._came || shown >= r.height * 0.6;
+      }
+    }
+    if (demo) this._came = true;
+    this._demo = demo;
+    // the open menu also sends the rope monkey up out of the way
+    const menuUp = !!this._menu && (window.innerWidth || 0) <= 900;
+    this._setAway(away || (rope && menuUp));
+    if (!!this._gHere !== demo) this._gShow(demo, false);
+    const s = this.state || {};
+    if (!!s.here !== demo) this.setState({ here: demo });
+  }
+  _scrollTo(top) {
+    // glide there; if the smooth scroll never starts, jump instead
+    const sc = this._sc;
+    const read = () => (sc ? sc.scrollTop : (window.pageYOffset || 0));
+    const from = read();
+    try {
+      (sc || window).scrollTo({ top: top, behavior: this._calm() ? 'auto' : 'smooth' });
+    } catch (err) {}
+    setTimeout(() => {
+      try {
+        if (Math.abs(read() - from) < 2 && Math.abs(top - from) > 2) {
+          if (sc) sc.scrollTop = top;
+          else window.scrollTo(0, top);
+        }
+      } catch (err) {}
+    }, 450);
+  }
+  _go(e, id) {
+    // any jump within the page: fold the menu away if it is open, then glide to the section (or the top)
+    if (e && e.preventDefault) e.preventDefault();
+    const wait = this._menu ? 70 : 0;
+    if (this._menu) this.setState({ menu: false });
+    setTimeout(() => {
+      try {
+        if (id === 'top') {
+          this._scrollTo(0);
+          return;
+        }
+        const root = this._root;
+        const target = root ? root.querySelector('#' + id) : null;
+        if (!target) return;
+        const sc = this._sc;
+        const y0 = sc ? sc.getBoundingClientRect().top : 0;
+        const from = sc ? sc.scrollTop : (window.pageYOffset || 0);
+        this._scrollTo(Math.max(0, target.getBoundingClientRect().top - y0 + from - 12));
+      } catch (err) {}
+    }, wait);
+  }
+  _calm() {
+    return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+  _play(el, frames, opts) {
+    // one move on one element; quietly does nothing where it cannot run or motion is turned down
+    if (!el || typeof el.animate !== 'function' || this._calm()) return null;
+    try {
+      return el.animate(frames, opts);
+    } catch (e) {
+      return null;
+    }
+  }
+  // ---------- the gatekeeper ----------
+  _gEl() {
+    const g = this._guard;
+    return g && g.isConnected ? g : null;
+  }
+  _gPart(sel) {
+    const g = this._gEl();
+    return g ? g.querySelector(sel) : null;
+  }
+  _gPose(pose) {
+    const g = this._gEl();
+    this._gNow = pose;
+    if (g && g.getAttribute('data-pose') !== pose) g.setAttribute('data-pose', pose);
+  }
+  _gSeq(steps, done) {
+    // steps are [milliseconds, frame]; after `done` it goes back to how it stands at rest
+    (this._gT || []).forEach(clearTimeout);
+    this._gT = [];
+    this._gBusy = true;
+    steps.forEach((st) => {
+      if (st[0] <= 0) this._gPose(st[1]);
+      else this._gT.push(setTimeout(() => this._gPose(st[1]), st[0]));
+    });
+    this._gT.push(setTimeout(() => {
+      this._gBusy = false;
+      this._gPose(this._gRest || 'idle');
+    }, done));
+  }
+  _gSync() {
+    // at rest it stands guard, or keeps its hand up while the limit is on
+    const rest = this._wantRest || 'idle';
+    if (this._gRest !== rest) {
+      this._gRest = rest;
+      if (!this._gBusy) this._gPose(rest);
+    }
+  }
+  _gMove(frames, ms) {
+    // one body move at a time: a new one replaces whatever was still playing
+    try {
+      if (this._gA && this._gA.cancel) this._gA.cancel();
+    } catch (e) {}
+    this._gA = this._play(this._gPart('.v5body'), frames, { duration: ms });
+  }
+  _gShade(frames, ms) {
+    try {
+      if (this._gS && this._gS.cancel) this._gS.cancel();
+    } catch (e) {}
+    this._gS = this._play(this._gPart('.v5shadow'), frames, { duration: ms });
+  }
+  _gInAir() {
+    const t = Date.now();
+    return !!this._gUp && t > this._gUp + 140 && t < this._gUp + 640;
+  }
+  _gJump() {
+    // crouch, spring up with the arms out, hang in the air while the request rolls under, land, settle.
+    // Asked again while still in the air, it kicks a little higher instead of starting over from the ground.
+    const air = this._gInAir();
+    this._gUp = Date.now();
+    this._gSeq(air ? [[0, 'jump'], [662, 'crouch']] : [[0, 'crouch'], [100, 'jump'], [662, 'crouch']], 770);
+    const lift = air
+      ? [
+        { offset: 0, transform: 'translateY(-34px) scale(0.97, 1.04) rotate(2deg)', easing: 'ease-out' },
+        { offset: 0.2, transform: 'translateY(-52px) scale(1.03, 0.97) rotate(-3deg)', easing: 'ease-in-out' }
+      ]
+      : [
+        { offset: 0, transform: 'translateY(0px) scale(1, 1) rotate(0deg)', easing: 'ease-out' },
+        { offset: 0.11, transform: 'translateY(0px) scale(1.08, 0.88) rotate(0deg)', easing: 'cubic-bezier(.2,.8,.3,1)' },
+        { offset: 0.2, transform: 'translateY(-20px) scale(0.93, 1.1) rotate(-3deg)', easing: 'ease-out' }
+      ];
+    this._gMove(lift.concat([
+      { offset: 0.4, transform: 'translateY(-46px) scale(1, 1) rotate(2deg)', easing: 'ease-in-out' },
+      { offset: 0.56, transform: 'translateY(-43px) scale(1.01, 0.99) rotate(-2deg)', easing: 'ease-in' },
+      { offset: 0.72, transform: 'translateY(0px) scale(0.95, 1.07) rotate(0deg)', easing: 'ease-out' },
+      { offset: 0.8, transform: 'translateY(0px) scale(1.1, 0.86) rotate(0deg)', easing: 'ease-out' },
+      { offset: 0.9, transform: 'translateY(0px) scale(0.98, 1.03) rotate(0deg)', easing: 'ease-in-out' },
+      { offset: 1, transform: 'translateY(0px) scale(1, 1) rotate(0deg)' }
+    ]), 920);
+    this._gShade((air
+      ? [{ offset: 0, transform: 'scale(0.6)', opacity: 0.4 }]
+      : [{ offset: 0, transform: 'scale(1)', opacity: 1 }, { offset: 0.11, transform: 'scale(1.12)', opacity: 1 }]
+    ).concat([
+      { offset: 0.4, transform: 'scale(0.55)', opacity: 0.35 },
+      { offset: 0.56, transform: 'scale(0.58)', opacity: 0.35 },
+      { offset: 0.72, transform: 'scale(1.05)', opacity: 1 },
+      { offset: 0.8, transform: 'scale(1.16)', opacity: 1 },
+      { offset: 1, transform: 'scale(1)', opacity: 1 }
+    ]), 920);
+  }
+  _gBlock() {
+    // leans back, then thrusts the hand out to meet the request, and holds it there.
+    // If the limit hits while it is still in the air, it drops straight down into the stop.
+    const air = this._gInAir();
+    this._gUp = 0;
+    this._gSeq([[0, 'stop']], 900);
+    const lead = air
+      ? [
+        { offset: 0, transform: 'translateX(0px) translateY(-34px) rotate(3deg) scale(0.97, 1.04)', easing: 'ease-in' },
+        { offset: 0.16, transform: 'translateX(3px) translateY(0px) rotate(3deg) scale(1.09, 0.89)', easing: 'ease-out' }
+      ]
+      : [
+        { offset: 0, transform: 'translateX(0px) translateY(0px) rotate(0deg) scale(1, 1)', easing: 'ease-out' },
+        { offset: 0.18, transform: 'translateX(5px) translateY(0px) rotate(4deg) scale(0.97, 1.03)', easing: 'cubic-bezier(.4,0,.2,1)' }
+      ];
+    this._gMove(lead.concat([
+      { offset: 0.36, transform: 'translateX(-8px) translateY(0px) rotate(-6deg) scale(1.05, 0.97)', easing: 'ease-out' },
+      { offset: 0.48, transform: 'translateX(-4px) translateY(0px) rotate(-3deg) scale(1, 1)' },
+      { offset: 0.58, transform: 'translateX(-6px) translateY(0px) rotate(-4deg) scale(1, 1)' },
+      { offset: 0.68, transform: 'translateX(-3px) translateY(0px) rotate(-2deg) scale(1, 1)' },
+      { offset: 0.78, transform: 'translateX(-5px) translateY(0px) rotate(-3deg) scale(1, 1)' },
+      { offset: 1, transform: 'translateX(0px) translateY(0px) rotate(0deg) scale(1, 1)' }
+    ]), 900);
+    if (air) {
+      this._gShade([
+        { offset: 0, transform: 'scale(0.6)', opacity: 0.4 },
+        { offset: 0.16, transform: 'scale(1.14)', opacity: 1 },
+        { offset: 0.4, transform: 'scale(1)', opacity: 1 },
+        { offset: 1, transform: 'scale(1)', opacity: 1 }
+      ], 900);
+    }
+  }
+  _gLaugh() {
+    // a poke makes it laugh: a flinch, then a belly laugh that shakes it
+    this._gUp = 0;
+    this._gSeq([[70, 'laugh']], 840);
+    this._gMove([
+      { offset: 0, transform: 'scale(1, 1) rotate(0deg)', easing: 'ease-out' },
+      { offset: 0.08, transform: 'scale(1.07, 0.91) rotate(0deg)' },
+      { offset: 0.2, transform: 'scale(0.96, 1.07) rotate(3deg)' },
+      { offset: 0.32, transform: 'scale(1.04, 0.96) rotate(-1deg)' },
+      { offset: 0.44, transform: 'scale(0.97, 1.05) rotate(3deg)' },
+      { offset: 0.56, transform: 'scale(1.03, 0.97) rotate(0deg)' },
+      { offset: 0.68, transform: 'scale(0.98, 1.04) rotate(2deg)' },
+      { offset: 0.82, transform: 'scale(1.02, 0.98) rotate(0deg)' },
+      { offset: 1, transform: 'scale(1, 1) rotate(0deg)' }
+    ], 900);
+  }
+  _gShow(on, quick) {
+    const g = this._gEl();
+    this._gHere = on;
+    if (!g) return;
+    g.setAttribute('data-here', on ? '1' : '0');
+    if (quick) return;
+    if (on) {
+      // pops up from under the track with its arms in the air, lands in a crouch, stands up
+      this._gSeq([[0, 'jump'], [820, 'crouch']], 960);
+      this._play(g, [
+        { offset: 0, transform: 'translateY(150px)', easing: 'cubic-bezier(.2,.7,.3,1)' },
+        { offset: 0.6, transform: 'translateY(-16px)', easing: 'ease-in' },
+        { offset: 0.8, transform: 'translateY(0px)' },
+        { offset: 1, transform: 'translateY(0px)' }
+      ], { duration: 780, delay: 200, fill: 'backwards' });
+      this._play(this._gPart('.v5body'), [
+        { offset: 0, transform: 'scale(1, 1)' },
+        { offset: 0.76, transform: 'scale(0.96, 1.06)' },
+        { offset: 0.85, transform: 'scale(1.1, 0.86)' },
+        { offset: 0.93, transform: 'scale(0.98, 1.03)' },
+        { offset: 1, transform: 'scale(1, 1)' }
+      ], { duration: 780, delay: 200 });
+    } else {
+      // ducks and drops back under the track
+      (this._gT || []).forEach(clearTimeout);
+      this._gT = [];
+      this._gBusy = false;
+      this._gPose('crouch');
+      this._play(g, [
+        { offset: 0, transform: 'translateY(0px)', easing: 'ease-out' },
+        { offset: 0.3, transform: 'translateY(-10px)', easing: 'ease-in' },
+        { offset: 1, transform: 'translateY(150px)' }
+      ], { duration: 380 });
+    }
+  }
+  // ---------- small signs of life ----------
+  _life() {
+    this._lifeT = setTimeout(() => {
+      this._blink();
+      this._life();
+    }, 2200 + Math.random() * 2800);
+  }
+  _blink() {
+    const flick = (el) => {
+      el.setAttribute('data-blink', '1');
+      setTimeout(() => el.setAttribute('data-blink', '0'), 140);
+    };
+    const g = this._gEl();
+    if (g && this._gHere && !this._gBusy && this._gNow === 'idle') flick(g);
+    const fig = this._fig;
+    if (!fig || !fig.isConnected) return;
+    const pose = fig.getAttribute('data-pose');
+    if (pose === 'hang') flick(fig);
+    // waiting at the top of the page, it waves again every so often
+    this._beat = (this._beat || 0) + 1;
+    if (pose === 'wave' && !this._away && this._beat % 2 === 0) this._rMove('wave');
+  }
+  // ---------- the rope monkey's moves ----------
+  _rMove(kind) {
+    const fig = this._fig;
+    const rig = this._rig;
+    if (!fig || !fig.isConnected || !rig || !rig.offsetWidth) return;
+    const body = fig.querySelector('.v5rb');
+    const side = rig.getAttribute('dir') === 'rtl' ? -1 : 1;
+    if (kind === 'grab') {
+      // sets off: pulls itself in to the rope, then stretches along it
+      this._play(body, [
+        { offset: 0, transform: 'scale(1, 1)' },
+        { offset: 0.25, transform: 'scale(1.07, 0.92)' },
+        { offset: 0.6, transform: 'scale(0.96, 1.06)' },
+        { offset: 1, transform: 'scale(1, 1)' }
+      ], { duration: 360, easing: 'ease-out' });
+    } else if (kind === 'catch') {
+      // stops: the legs drop, the rope gives a little, and it bounces to rest
+      this._play(body, [
+        { offset: 0, transform: 'scale(1, 1)' },
+        { offset: 0.18, transform: 'scale(0.94, 1.1)' },
+        { offset: 0.42, transform: 'scale(1.05, 0.95)' },
+        { offset: 0.68, transform: 'scale(0.98, 1.03)' },
+        { offset: 1, transform: 'scale(1, 1)' }
+      ], { duration: 640, easing: 'ease-out' });
+      this._play(rig.querySelector('.v5bounce'), [
+        { offset: 0, transform: 'translateY(0px)' },
+        { offset: 0.22, transform: 'translateY(13px)' },
+        { offset: 0.5, transform: 'translateY(-6px)' },
+        { offset: 0.76, transform: 'translateY(3px)' },
+        { offset: 1, transform: 'translateY(0px)' }
+      ], { duration: 640, easing: 'ease-in-out' });
+    } else if (kind === 'wave') {
+      // swings its whole body from the fist as it waves
+      this._play(body, [
+        { offset: 0, transform: 'rotate(0deg)' },
+        { offset: 0.2, transform: 'rotate(' + 6 * side + 'deg)' },
+        { offset: 0.4, transform: 'rotate(' + -5 * side + 'deg)' },
+        { offset: 0.6, transform: 'rotate(' + 4 * side + 'deg)' },
+        { offset: 0.8, transform: 'rotate(' + -2 * side + 'deg)' },
+        { offset: 1, transform: 'rotate(0deg)' }
+      ], { duration: 900, easing: 'ease-in-out' });
+    } else if (kind === 'yum') {
+      this._play(body, [
+        { offset: 0, transform: 'scale(1, 1)' },
+        { offset: 0.3, transform: 'scale(1.06, 0.95)' },
+        { offset: 0.65, transform: 'scale(0.97, 1.04)' },
+        { offset: 1, transform: 'scale(1, 1)' }
+      ], { duration: 480, easing: 'ease-out' });
+    }
+  }
+  _setAway(on) {
+    const rig = this._rig;
+    const flag = on ? '1' : '0';
+    if (rig && rig.getAttribute('data-away') !== flag) rig.setAttribute('data-away', flag);
+    if (!!this._away === on) return;
+    this._away = on;
+    // two hands on the rope while it climbs out of sight or comes back down
+    this._moving = true;
+    clearTimeout(this._awayT);
+    this._awayT = setTimeout(() => {
+      this._moving = false;
+      this._pose();
+    }, 620);
+    this._pose();
+  }
+  _pose() {
+    const fig = this._fig;
+    if (!fig) return;
+    const waving = this._hover || Date.now() < (this._waveUntil || 0);
+    const p = this._p || 0;
+    // at the top of the page it greets with a wave, mid-page it just hangs, at the end it eats
+    const pose = this._sliding || this._moving ? 'slide' : waving || p < 0.02 ? 'wave' : p > 0.985 ? 'banana' : 'hang';
+    const was = fig.getAttribute('data-pose');
+    if (was === pose) return;
+    fig.setAttribute('data-pose', pose);
+    // every change of pose comes with a move, so it never just swaps pictures
+    if (pose === 'slide') this._rMove('grab');
+    else if (was === 'slide') this._rMove('catch');
+    else if (pose === 'wave') this._rMove('wave');
+    else if (pose === 'banana') this._rMove('yum');
+  }
+  renderVals() {
+    const st = this.state || {};
+    const lang = st.lang || this.props.lang || 'en';
+    const theme = st.theme || this.props.theme || 'light';
+    const LIMIT = 3;
+    const WINDOW = 10000;
+    const now = Date.now();
+    const active = !!st.winStart && now - st.winStart < WINDOW;
+    const used = active ? (st.used || 0) : 0;
+    const remaining = Math.max(0, LIMIT - used);
+    const retryIn = active ? Math.max(1, Math.ceil((WINDOW - (now - st.winStart)) / 1000)) : 0;
+    const slots = [0, 1, 2].map((i) => ({ bg: i < remaining ? '#C4F23A' : '#3A3A40' }));
+    const log = (st.log || []).map((r) => ({ line: r.line, color: r.ok ? '#C4F23A' : '#FF8A6E' }));
+    let statusEn;
+    let statusAr;
+    if (!active) {
+      statusEn = '3 of 3 left';
+      statusAr = 'المتبقي 3 من 3';
+    } else if (remaining > 0) {
+      statusEn = remaining + ' of 3 left · resets in ' + retryIn + 's';
+      statusAr = 'المتبقي ' + remaining + ' من 3 · تتجدد بعد ' + retryIn + ' ث';
+    } else {
+      statusEn = 'Limited · retry in ' + retryIn + 's';
+      statusAr = 'تم بلوغ الحد · أعد المحاولة بعد ' + retryIn + ' ث';
+    }
+    let time = '--:--';
+    try {
+      time = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Riyadh', hour: '2-digit', minute: '2-digit' });
+    } catch (e) {}
+    const here = !!st.here;
+    const stern = active && !!st.blocked;
+    const menu = st.menu ?? this.props.menu ?? false;
+    this._menu = menu;
+    // how the gatekeeper stands when it is not in the middle of a move
+    this._wantRest = stern ? 'stop' : 'idle';
+    const passed = ['22px', '42px', '62px'].slice(0, used).map((right) => ({ right: right }));
+    const poked = !!st.pokeAt && now - st.pokeAt < 3600;
+    const linesEn = ['I am one annotation on a method.', 'Fixed window, counted in Redis.', 'Blacklist first, whitelist next, then me.'];
+    const linesAr = ['أنا تعليمة واحدة تُكتب فوق الدالة.', 'نافذة ثابتة، والعدّ يتم في Redis.', 'القائمة السوداء أولًا، ثم البيضاء، ثم دوري.'];
+    const pick = ((st.pokes || 1) - 1) % 3;
+    let sayEn = '';
+    let sayAr = '';
+    if (here) {
+      if (poked) {
+        sayEn = linesEn[pick];
+        sayAr = linesAr[pick];
+      } else if (stern) {
+        sayEn = 'Not so fast. Back in ' + retryIn + 's.';
+        sayAr = 'على مهلك. عُد بعد ' + retryIn + ' ث.';
+      } else if (active && remaining === 0) {
+        sayEn = 'That was your third. One more and I say no.';
+        sayAr = 'هذا طلبك الثالث. طلب آخر وسأرفض.';
+      } else if (active) {
+        sayEn = 'Go ahead. ' + remaining + ' left.';
+        sayAr = 'تفضّل. بقي ' + remaining + '.';
+      } else {
+        sayEn = 'Three requests every ten seconds. Try me.';
+        sayAr = 'ثلاثة طلبات كل عشر ثوانٍ. جرّبني.';
+      }
+    }
+    this._rootRef = this._rootRef || ((el) => {
+      this._root = el;
+    });
+    this._guardRef = this._guardRef || ((el) => {
+      if (el) {
+        // a fresh element (first render, or the other language): put it in the state the old one was in
+        this._guard = el;
+        el.setAttribute('data-here', this._gHere ? '1' : '0');
+        el.setAttribute('data-pose', this._gNow || 'idle');
+        this._queue();
+      }
+    });
+    this._rigRef = this._rigRef || ((el) => {
+      this._rig = el;
+      if (el) {
+        el.setAttribute('data-away', this._away ? '1' : '0');
+        this._queue();
+      }
+    });
+    this._figRef = this._figRef || ((el) => {
+      this._fig = el;
+    });
+    if (this._mounted) this._queue();
+    return {
+      menuOpen: !!menu,
+      menuClosed: !menu,
+      menuExpanded: menu ? 'true' : 'false',
+      burgerBg: menu ? 'var(--ink)' : 'var(--tile)',
+      burgerFg: menu ? 'var(--bg)' : 'var(--ink)',
+      toggleMenu: () => this.setState({ menu: !menu }),
+      goTop: (e) => this._go(e, 'top'),
+      goWork: (e) => this._go(e, 'work'),
+      goExperience: (e) => this._go(e, 'experience'),
+      goAbout: (e) => this._go(e, 'about'),
+      goContact: (e) => this._go(e, 'contact'),
+      rootRef: this._rootRef,
+      monkey: this.props.monkey ?? true,
+      dir: lang === 'ar' ? 'rtl' : 'ltr',
+      rigRef: this._rigRef,
+      figRef: this._figRef,
+      topLabel: lang === 'ar' ? 'العودة إلى الأعلى' : 'Back to top',
+      monkeyIn: (e) => {
+        if (e && e.pointerType === 'touch') return;
+        this._hover = true;
+        this._pose();
+      },
+      monkeyOut: () => {
+        this._hover = false;
+        this._pose();
+      },
+      climb: () => {
+        this._waveUntil = Date.now() + 1000;
+        this._pose();
+        setTimeout(() => this._pose(), 1050);
+        if ((this._p || 0) < 0.02) {
+          // already at the top: just a wave back
+          this._rMove('wave');
+          return;
+        }
+        this._scrollTo(0);
+      },
+      guard: this.props.guard ?? true,
+      ballAnim: st.ballAnim || 'none',
+      passed: passed,
+      sayEn: sayEn,
+      sayAr: sayAr,
+      guardRef: this._guardRef,
+      poke: () => {
+        const s = this.state || {};
+        this._gLaugh();
+        this.setState({ pokeAt: Date.now(), pokes: (s.pokes || 0) + 1 });
+      },
+      isEn: lang !== 'ar',
+      isAr: lang === 'ar',
+      rootClass: (theme === 'dark' ? 'v2 dark' : 'v2') + ((this.props.field ?? false) ? ' field' : ''),
+      film: this.props.film ?? true,
+      time: time,
+      slots: slots,
+      log: log,
+      logEmpty: log.length === 0,
+      statusEn: statusEn,
+      statusAr: statusAr,
+      toEn: () => this.setState({ lang: 'en' }),
+      toAr: () => this.setState({ lang: 'ar' }),
+      toggleTheme: () => this.setState({ theme: theme === 'dark' ? 'light' : 'dark' }),
+      send: () => {
+        const s = this.state || {};
+        const t = Date.now();
+        // using the demo calls the gatekeeper in, wherever the page is scrolled to
+        this._engaged = true;
+        this._came = true;
+        if (!this._gHere) this._gShow(true, true);
+        this._queue();
+        const on = !!s.winStart && t - s.winStart < WINDOW;
+        const start = on ? s.winStart : t;
+        const u = on ? (s.used || 0) : 0;
+        const prev = on ? (s.log || []).slice(-3) : [];
+        const n = (s.n || 0) + 1;
+        const tag = n % 2 ? 'A' : 'B';
+        if (u < LIMIT) {
+          this._gRest = 'idle';
+          this._gJump();
+          this.setState({ winStart: start, used: u + 1, blocked: false, n: n, ballAnim: 'v3pass' + tag, here: true, log: prev.concat([{ ok: true, line: '200 OK  ·  OTP sent' }]) });
+        } else {
+          const ra = Math.max(1, Math.ceil((WINDOW - (t - start)) / 1000));
+          this._gRest = 'stop';
+          this._gBlock();
+          this.setState({ winStart: start, used: u, blocked: true, n: n, ballAnim: 'v3bounce' + tag, here: true, log: prev.concat([{ ok: false, line: '429 Too Many Requests  ·  retryAfter ' + ra }]) });
+        }
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

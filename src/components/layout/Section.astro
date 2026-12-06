@@ -1,0 +1,99 @@
+---
+/**
+ * A numbered section of the page: the heading ("01 Work الأعمال"), an optional
+ * sentence beside it, then whatever is placed inside.
+ *
+ *   <Section id="work" locale={locale} lead="An open-source library first...">
+ *     ...tiles...
+ *   </Section>
+ *
+ * The number and the title both come from src/config/sections.ts, so the
+ * heading, the header links and the menu always agree.
+ */
+import { sectionNumber, type SectionId } from '@/config/sections';
+import { localeInfo, otherLocale, ui, type Locale } from '@/i18n';
+
+interface Props {
+  id: SectionId;
+  locale: Locale;
+  /** The sentence shown beside the heading. */
+  lead?: string;
+}
+
+const { id, locale, lead } = Astro.props;
+const other = otherLocale(locale);
+const titleId = `${id}-title`;
+---
+
+<section id={id} class="section" aria-labelledby={titleId}>
+  <div class="section__head">
+    <h2 id={titleId} class="section__title">
+      <span class="section__number" aria-hidden="true">{sectionNumber(id)}</span>
+      {ui(locale).nav[id]}
+      {/* The same word in the other language, as decoration. */}
+      <span class="section__other" lang={localeInfo[other].lang} dir={localeInfo[other].dir} aria-hidden="true">
+        {ui(other).nav[id]}
+      </span>
+    </h2>
+    {lead && <p class="section__lead">{lead}</p>}
+  </div>
+
+  <slot />
+</section>
+
+<style>
+  .section {
+    margin-block-start: var(--space-section);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    /* Leaves a little air above the heading when a link jumps here. */
+    scroll-margin-block-start: var(--space-sm);
+  }
+
+  .section__head {
+    padding: 0 var(--space-xs) var(--space-md);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-sm) var(--space-xl);
+  }
+
+  .section__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2xs) var(--space-md);
+    font-size: var(--text-heading);
+    font-weight: var(--weight-heavy);
+    line-height: var(--leading-heading);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .section__number,
+  .section__other {
+    font-family: var(--font-display);
+    font-size: 0.5em;
+  }
+
+  .section__number {
+    color: var(--color-link);
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0;
+  }
+
+  /* Reads its spacing and capitals from its own language's tokens. */
+  .section__other {
+    color: var(--color-text-muted);
+    font-weight: var(--weight-medium);
+    letter-spacing: var(--tracking-label);
+    text-transform: var(--case-label);
+  }
+
+  .section__lead {
+    max-width: 26.25rem;
+    color: var(--color-text-muted);
+    text-wrap: pretty;
+  }
+</style>
