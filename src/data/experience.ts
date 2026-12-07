@@ -58,12 +58,12 @@ export const roles: Role[] = [
       ],
       ar: [
         'طوّرت خصائص إنتاجية وحسّنتها عبر بيئات متعددة باستخدام GitLab',
-        'بنيت حلولًا متكاملة باستخدام React و Spring Boot وواجهات REST و SQL',
-        'التزمت بمبادئ الكود النظيف واستراتيجية التفريع في Git، وشاركت في مراجعات الكود',
-        'راجعت تغييرات قواعد البيانات وتحققت منها عبر Bytebase قبل ربطها بالخلفية',
+        'بنيت حلولًا متكاملة باستخدام React و Spring Boot و REST APIs و SQL',
+        'التزمت بمبادئ الكود النظيف واستراتيجية الـ\u00A0branching في Git، وشاركت في مراجعات الكود',
+        'راجعت تغييرات قواعد البيانات وتحققت منها عبر Bytebase قبل ربطها بالباك\u00A0إند',
         'عملت ضمن فريق يتبع Agile/Kanban على Jira، باجتماعات يومية قصيرة',
         'كتبت التوثيق التقني وصفحات Confluence لسير العمل وخصائص النظام',
-        'أتممت تدريبًا داخليًّا في تطوير الخلفية: التخزين المؤقت عبر Redis، و Liquibase، وأمان JWT، واختبارات Mockito، وأساسيات CI/CD',
+        'أتممت تدريبًا داخليًّا في الباك\u00A0إند: الـ\u00A0caching بـ\u00A0Redis، و Liquibase، وأمان JWT، واختبارات Mockito، وأساسيات CI/CD',
       ],
     },
   },
@@ -72,7 +72,7 @@ export const roles: Role[] = [
 export const stack: StackGroup[] = [
   {
     id: 'frontend',
-    title: { en: 'Frontend', ar: 'الواجهة الأمامية' },
+    title: { en: 'Frontend', ar: 'الفرونت\u00A0إند' },
     items: [
       'React',
       'TypeScript',
@@ -88,7 +88,7 @@ export const stack: StackGroup[] = [
   },
   {
     id: 'backend',
-    title: { en: 'Backend', ar: 'الخلفية' },
+    title: { en: 'Backend', ar: 'الباك\u00A0إند' },
     items: ['Java', 'Spring Boot', 'REST APIs', 'JWT', 'Redis', 'JUnit', 'Mockito', 'Swagger/OpenAPI'],
   },
   {

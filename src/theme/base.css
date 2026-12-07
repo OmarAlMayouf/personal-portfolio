@@ -131,9 +131,10 @@ button {
   text-align: right;
 }
 
-/* The pixel-font label used for "NOW", "RÉSUMÉ", section numbers and so on. */
+/* The small label used for "NOW", "RÉSUMÉ", dates and so on: the pixel font
+   in Latin, Alexandria in Arabic (--font-label in tokens.css). */
 .label {
-  font-family: var(--font-display);
+  font-family: var(--font-label);
   font-size: var(--text-label);
   font-weight: var(--weight-medium);
   line-height: var(--leading-label);

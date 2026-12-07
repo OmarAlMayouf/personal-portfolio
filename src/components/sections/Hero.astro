@@ -128,24 +128,28 @@ const other = otherLocale(locale);
     display: block;
   }
 
-  /* On the English page the chip holds the Arabic name... */
+  /* On the English page the chip holds the Arabic name, drawn in Alexandria
+     (the pixel font has no usable Arabic, see fonts.css)... */
   .name__chip {
     padding: 0.1em 0.42em 0.22em;
     background: var(--color-accent);
     color: var(--color-on-accent);
     border-radius: 0.3em;
-    font-size: 0.42em;
-    font-weight: var(--weight-semibold);
+    font-family: var(--font-sans);
+    font-size: 0.36em;
+    font-weight: var(--weight-bold);
     line-height: var(--leading-tight);
     letter-spacing: 0;
     text-transform: none;
   }
 
-  /* ...and on the Arabic page it holds the Latin one, in capitals. */
+  /* ...and on the Arabic page it holds the Latin one, in pixel capitals. */
   .hero[data-locale='ar'] .name__chip {
     padding: 0.16em 0.5em 0.2em;
     border-radius: 0.36em;
+    font-family: var(--font-display);
     font-size: 0.34em;
+    font-weight: var(--weight-semibold);
     letter-spacing: 0.03em;
     text-transform: uppercase;
   }

@@ -107,7 +107,9 @@
   /* ===== 3. TYPOGRAPHY ================================================== */
 
   --font-sans: 'Alexandria Variable', 'Segoe UI', Tahoma, sans-serif;
-  --font-display: 'Handjet Variable', 'Courier New', monospace;
+  /* The pixel face covers Latin letters and digits only (see fonts.css), so
+     Arabic letters in display text are drawn by Alexandria, the next name. */
+  --font-display: 'Handjet Variable', 'Alexandria Variable', 'Courier New', monospace;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, Menlo, monospace;
 
   --weight-regular: 400;
@@ -202,7 +204,8 @@
   --text-sm: 0.875rem; /* 14px */
   --text-md: 0.9375rem; /* 15px */
 
-  /* The small pixel-font labels ("NOW", "RÉSUMÉ", dates). */
+  /* The small labels ("NOW", "RÉSUMÉ", dates): pixel font in Latin. */
+  --font-label: var(--font-display);
   --text-label: 1.375rem; /* 22px */
   --text-label-sm: 1.25rem; /* 20px */
   --tracking-label: 0.06em;
@@ -231,8 +234,12 @@
   --text-sm: 0.9375rem; /* 15px */
   --text-md: 1rem; /* 16px */
 
-  --text-label: 1.5rem; /* 24px */
-  --text-label-sm: 1.375rem; /* 22px */
+  /* Arabic labels are set in Alexandria, digits and Latin words included, so
+     a label never mixes two typefaces (the pixel font has no usable Arabic:
+     see fonts.css). Alexandria is wider than the pixel font, hence smaller sizes. */
+  --font-label: var(--font-sans);
+  --text-label: 1.0625rem; /* 17px */
+  --text-label-sm: 1rem; /* 16px */
   --tracking-label: 0;
   --case-label: none;
   --leading-label: 1.3;

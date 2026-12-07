@@ -27,10 +27,10 @@ const languages = [locale, other];
 
 <header class="page-column header">
   <a class="logo" href="#top" aria-label={t.a11y.home}>
-    <span class:list={{ logo__latin: locale === 'en' }}>{pick(profile.name.first, locale)}</span>
+    <span class:list={{ logo__latin: locale === 'en', logo__arabic: locale === 'ar' }}>{pick(profile.name.first, locale)}</span>
     <span class="logo__dot" aria-hidden="true"></span>
     <span
-      class:list={{ logo__latin: other === 'en' }}
+      class:list={{ logo__latin: other === 'en', logo__arabic: other === 'ar' }}
       lang={localeInfo[other].lang}
       dir={localeInfo[other].dir}
       aria-hidden="true">{pick(profile.name.first, other)}</span
@@ -137,6 +137,14 @@ const languages = [locale, other];
   .logo__latin {
     letter-spacing: 0.03em;
     text-transform: uppercase;
+  }
+
+  /* Arabic is drawn in Alexandria (the pixel font has no usable Arabic), which
+     reads larger at the same size, so it is set a little smaller to match. */
+  .logo__arabic {
+    font-family: var(--font-sans);
+    font-size: 0.78em;
+    font-weight: var(--weight-bold);
   }
 
   .logo__dot {

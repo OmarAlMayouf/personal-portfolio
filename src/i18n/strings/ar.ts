@@ -2,8 +2,14 @@ import type { UiStrings } from './schema';
 
 /**
  * Arabic interface strings.
- * House rules: everyday developer wording ("الكود", never "الشيفرة"), and the
- * job title is "مساعد مهندس البرمجيات".
+ * House rules: everyday developer wording, the way developers actually talk.
+ * Technical terms stay in English where that is what people say ("annotation",
+ * "blacklist", "REST APIs", "instances"), or take the spoken Arabic form
+ * ("الكود", never "الشيفرة"; "الباك إند", not "الخلفية"). Never a literal
+ * translation. The job title is "مساعد مهندس البرمجيات".
+ *
+ * `\u00A0` is a space that never breaks a line. It glues "الـ" to the English
+ * word after it, and keeps "الباك إند" together, so neither is split across lines.
  */
 export const ar: UiStrings = {
   meta: {
@@ -62,7 +68,7 @@ export const ar: UiStrings = {
     status: {
       full: 'المتبقي 3 من 3',
       left: 'المتبقي {n} من 3 · تتجدد بعد {s} ث',
-      limited: 'تم بلوغ الحد · أعد المحاولة بعد {s} ث',
+      limited: 'وصلت للحد · أعد المحاولة بعد {s} ث',
     },
     says: {
       idle: 'ثلاثة طلبات كل عشر ثوانٍ. جرّبني.',
@@ -70,9 +76,9 @@ export const ar: UiStrings = {
       lastOne: 'هذا طلبك الثالث. طلب آخر وسأرفض.',
       blocked: 'على مهلك. عُد بعد {s} ث.',
       poked: [
-        'أنا تعليمة واحدة تُكتب فوق الدالة.',
-        'نافذة ثابتة، والعدّ يتم في Redis.',
-        'القائمة السوداء أولًا، ثم البيضاء، ثم دوري.',
+        'أنا annotation واحدة فوق الميثود.',
+        'أعدّ الطلبات في Redis بطريقة fixed window.',
+        'أتحقق من الـ\u00A0blacklist أولًا، ثم الـ\u00A0whitelist، وبعدها أطبّق الحد.',
       ],
     },
   },

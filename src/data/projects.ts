@@ -62,7 +62,7 @@ export const featured: FeaturedProject = {
   kind: { en: 'Open source · Java library', ar: 'مفتوح المصدر · مكتبة Java' },
   summary: {
     en: 'An annotation-based rate limiter for Spring Boot, backed by Redis. Put `@RateLimit` on a method and it enforces per-user, per-email, per-IP or global limits across every instance.',
-    ar: 'مكتبة لتحديد معدّل الطلبات في Spring Boot تعتمد على Redis. أضف `@RateLimit` فوق أي دالة لتطبّق حدًّا لكل مستخدم أو بريد إلكتروني أو عنوان IP، أو حدًّا عامًّا، على جميع النُّسخ العاملة.',
+    ar: 'مكتبة لتحديد معدّل الطلبات في Spring Boot تعتمد على Redis. أضف `@RateLimit` فوق أي ميثود لتطبّق حدًّا لكل مستخدم أو بريد إلكتروني أو عنوان IP، أو حدًّا عامًّا، على كل الـ\u00A0instances.',
   },
   repo: 'https://github.com/OmarAlMayouf/spring-redis-ratelimiter',
   loop: {
